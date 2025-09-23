@@ -1,0 +1,145 @@
+:root {
+  --main-color : hsl(238, 30%, 17%);
+  --back-color : antiquewhite;
+  --text-color : black;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  font-size: 1em;
+  background-color: var(--main-color );
+  color: cornsilk;
+}
+.section {
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+}
+.imgbox{
+  margin-left: 100px;
+}
+
+img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+h1 {
+  background-color: var(--back-color );
+  color: var(--text-color );
+  font-size: 3em;
+  text-align: center;
+  border-radius: 20px;
+}
+.presentation {
+  text-align: center;
+}
+
+p {
+  font-size: 2em;
+}
+.menu,
+menu collection,
+menu panier {
+  color: var(--text-color );
+  display: flex;
+  list-style: none;
+  background-color: var(--back-color );
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  border-radius: 20px;
+}
+a {
+  color: var(--text-color );
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+.cta {
+  background: linear-gradient(rgb(189, 174, 153), rgb(250, 235, 215));
+  color: var(--text-color );
+  border-radius: 20px;
+  font-size: 2em;
+  padding: 20px 30px;
+  display: flex;
+  margin-left: 300px;
+  margin-right: 300px;
+  justify-content: center;
+}
+.classement {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 600px;
+  background-color: var(--back-color );
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 50px;
+  border-radius: 20px;
+  color: var(--text-color );
+}
+.top1 {
+  display: block;
+  position: relative;
+  bottom: 18%;
+
+}
+
+.couronne {
+  display: block;
+  margin: auto;
+  width: 30%;
+  height: 30%;
+}
+.winner {
+  display: block;
+  margin: auto;
+}
+
+.top2 {
+  text-align: center;
+  position: relative;
+  left: 120px;
+}
+.top3 {
+  text-align: center;
+  position: relative;
+  right: 120px;
+}
+
+.conteneur {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  
+}
+.box {
+  color: var(--text-color );
+  background-color: var(--back-color );
+  justify-content: center;
+  border-radius: 20px;
+  width: 400px;
+  height: 200px;
+  padding-left: 20px;
+  padding-top: 20px;
+}
+
+.footer {
+  color: var(--text-color );
+  display: flex;
+  list-style: none;
+  background-color: var(--back-color );
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+}
+
+.uhalogo {
+  position: relative;
+  left: 170px;
+  width: 15%;
+  height: 15%;
+}

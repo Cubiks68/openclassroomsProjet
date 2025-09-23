@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+
+  <title>Mon Blog</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- prépare le navigateur à établir une connexion avec les URL qui fournissent la police-->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope&family=Montserrat&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <ul class="menu">
+        <li><a href="groupes.php"> Appel API Groupes</a></li>
+        <li><a href="panier_d_achat.html"> Mon panier</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <h1>"Bienvenue jeune entrepreneur"</h1>
+      <div class="presentation">
+        <p>
+          Sur cette page je vous présente le Top 3 de vos artistes préférés
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="classement">
+        <div class="top2">
+          <p>&#x1F948;</p>
+          <a href="vote.php">
+            <img
+              src="images/Sod.png"
+              alt="Photo de system of a down"
+              title="Découvre ma discographie" /></a>
+        </div>
+        <div class="top1">
+          <div>
+            <img
+              src="images/couronne.png"
+              alt="image de couronne"
+              class="couronne" />
+          </div>
+          <div>
+            <a href="vote.php"><img
+                src="images/Mika.png"
+                alt="Photo de Mika"
+                title="Découvre ma discographie"
+                class="winner" /></a>
+          </div>
+        </div>
+        <div class="top3">
+          <p>&#x1F949;</p>
+          <a href="vote.php"><img
+              src="images/muse.png"
+              alt="Photo de msue"
+              title="Découvre ma discographie" /></a>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="section">
+      <div>
+        <a href="vote.php" class="cta"> Vote pour ton groupe préféré!</a>
+      </div>
+    </section>
+
+  </main>
+
+  <?php require_once(__DIR__ . '/footer.php'); ?>
+
+</body>
+
+</html>
