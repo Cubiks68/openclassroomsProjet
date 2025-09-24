@@ -16,14 +16,7 @@
 </head>
 
 <body>
-  <header>
-    <nav>
-      <ul class="menu">
-        <li><a href="groupes.php"> Appel API Groupes</a></li>
-        <li><a href="panier_d_achat.html"> Mon panier</a></li>
-      </ul>
-    </nav>
-  </header>
+  <?php require_once(__DIR__ . '/header.php'); ?>
 
   <main>
     <section class="section">
