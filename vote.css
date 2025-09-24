@@ -1,0 +1,20 @@
+:root {
+  --main-color : hsl(238, 30%, 17%);
+  --back-color : antiquewhite;
+  --text-color : black;
+  --card-color : rgb(83, 45, 75);
+}
+
+
+.groupe_card{
+background-color: var(--card-color) ;
+/* display: inline-block; */
+ width: 300px; 
+border-radius: 20px;
+justify-content: space-between;
+
+.conteneur {
+    display: block;
+}
+
+}
