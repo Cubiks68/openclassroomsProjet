@@ -97,7 +97,7 @@
       </div>
     </div>
   </section> -->
-  <div class=conteneur>
+  <div class="conteneur">
     <?php require_once(__DIR__ . '/groupes.php'); ?>
   </div>
 

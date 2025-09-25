@@ -1,7 +1,7 @@
 :root {
   --main-color : hsl(238, 30%, 17%);
   --back-color : antiquewhite;
-  --text-color : black;
+  --text-color : rgb(156, 156, 177);
   --card-color : rgb(83, 45, 75);
 }
 
