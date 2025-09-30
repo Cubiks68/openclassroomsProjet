@@ -1,0 +1,115 @@
+[
+  {
+    "nom": "Hypnotize",
+    "id": 1,
+    "artiste": 1,
+    "pistes": 12,
+    "sortie": "2005",
+    "couverture": "https://upload.wikimedia.org/wikipedia/en/9/9a/System_Of_A_Down-Hypnotize.jpg",
+    "genre": [
+      "heavy metal",
+      "hard rock",
+      "alternative metal"
+    ]
+  },
+  {
+    "nom": "System Of A Down",
+    "id": 2,
+    "artiste": 1,
+    "pistes": 13,
+    "sortie": "1998",
+    "couverture": "https://upload.wikimedia.org/wikipedia/en/b/bc/System_of_a_down.jpg",
+    "genre": [
+      "heavy metal",
+      "hard rock",
+      "alternative metal"
+    ]
+  },
+  {
+    "nom": "Steal this album!",
+    "id": 3,
+    "artiste": 1,
+    "pistes": 16,
+    "sortie": "2002",
+    "couverture": "https://upload.wikimedia.org/wikipedia/en/4/45/StealThisAlbum.png",
+    "genre": [
+      "alternative metal",
+      "nu metal"
+    ]
+  },
+  {
+    "nom": "Muscle Museum",
+    "id": 4,
+    "artiste": 3,
+    "pistes": 7,
+    "sortie": "1999",
+    "couverture": "https://upload.wikimedia.org/wikipedia/en/2/22/Musclemuseumep.jpg",
+    "genre": [
+      "alternative rock"
+    ]
+  },
+  {
+    "nom": "Absolution",
+    "id": 5,
+    "artiste": 3,
+    "pistes": 14,
+    "sortie": "2003",
+    "couverture": "https://upload.wikimedia.org/wikipedia/en/b/b4/Muse_-_Absolution_Cover_UK.jpg",
+    "genre": [
+      "alternative rock",
+      "progressive rock",
+      "art rock",
+      "hard rock"
+    ]
+  },
+  {
+    "nom": "Nightmare Anatomy",
+    "id": 6,
+    "artiste": 4,
+    "pistes": 11,
+    "sortie": "2005",
+    "couverture": "https://upload.wikimedia.org/wikipedia/en/4/4f/Nightmare_Anatomy_Cover.jpg",
+    "genre": [
+      "horror punk",
+      "hard rock"
+    ]
+  },
+  {
+    "nom": "Knives",
+    "id": 8,
+    "artiste": 4,
+    "pistes": 10,
+    "sortie": "2009",
+    "couverture": "https://upload.wikimedia.org/wikipedia/en/9/9d/AidenKNIVES.jpg",
+    "genre": [
+      "horror punk",
+      "melodic hardcore"
+    ]
+  },
+  {
+    "nom": "Sgt. Pepper's Lonely Hearts Club Band",
+    "id": 7,
+    "artiste": 5,
+    "pistes": 30,
+    "sortie": "1968",
+    "couverture": "https://upload.wikimedia.org/wikipedia/en/5/50/Sgt._Pepper%27s_Lonely_Hearts_Club_Band.jpg",
+    "genre": [
+      "rock",
+      "pop",
+      "psychedelia"
+    ]
+  },
+  {
+    "nom": "The Beatles AKA the white album",
+    "id": 9,
+    "artiste": 5,
+    "pistes": 12,
+    "sortie": "1967",
+    "couverture": "https://upload.wikimedia.org/wikipedia/commons/2/20/TheBeatles68LP.jpg",
+    "genre": [
+      "rock",
+      "pop",
+      "folk"
+    ]
+  }
+]
