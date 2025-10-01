@@ -1,13 +1,13 @@
 :root {
-  --main-color : hsl(238, 30%, 17%);
-  --back-color : antiquewhite;
-  --text-color : black;
+  --main-color: hsl(238, 30%, 17%);
+  --back-color: rgba(250, 235, 215);
+  --text-color: black;
 }
 
 body {
   font-family: "Manrope", sans-serif;
   font-size: 1em;
-  background-color: var(--main-color );
+  background-color: var(--main-color);
   color: cornsilk;
 }
 .section {
@@ -26,8 +26,8 @@ img {
   border-radius: 50%;
 }
 h1 {
-  background-color: var(--back-color );
-  color: var(--text-color );
+  background-color: var(--back-color);
+  color: var(--text-color);
   font-size: 3em;
   text-align: center;
   border-radius: 20px;
@@ -42,17 +42,17 @@ p {
 .menu,
 menu collection,
 menu panier {
-  color: var(--text-color );
+  color: var(--text-color);
   display: flex;
   list-style: none;
-  background-color: var(--back-color );
+  background-color: var(--back-color);
   justify-content: space-between;
   align-items: center;
   padding: 20px 50px;
   border-radius: 20px;
 }
 a {
-  color: var(--text-color );
+  color: var(--text-color);
   text-decoration: none;
 }
 a:hover {
@@ -60,27 +60,29 @@ a:hover {
 }
 .cta {
   background: linear-gradient(rgb(189, 174, 153), rgb(250, 235, 215));
-  color: var(--text-color );
+  color: var(--text-color);
   border-radius: 20px;
   font-size: 2em;
   padding: 20px 30px;
   display: flex;
   margin-left: 300px;
   margin-right: 300px;
-  justify-content: center;
+  
+
 }
 .classement {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   height: 600px;
-  background-color: var(--back-color );
+  background-color: var(--back-color);
   align-items: center;
   flex-wrap: wrap;
   padding: 50px;
   border-radius: 20px;
-  color: var(--text-color );
+  color: var(--text-color);
 }
+  
 .top1 {
   display: block;
   position: relative;
@@ -117,8 +119,8 @@ a:hover {
   
 }
 .box {
-  color: var(--text-color );
-  background-color: var(--back-color );
+  color: var(--text-color);
+  background-color: var(--back-color);
   justify-content: center;
   border-radius: 20px;
   width: 400px;
@@ -128,13 +130,14 @@ a:hover {
 }
 
 .footer {
-  color: var(--text-color );
+  color: var(--text-color);
   display: flex;
   list-style: none;
-  background-color: var(--back-color );
+  background-color: var(--back-color);
   justify-content: space-between;
   align-items: center;
   padding: 20px 50px;
+  position: sticky;
 }
 
 .uhalogo {

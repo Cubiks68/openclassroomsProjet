@@ -69,6 +69,11 @@
         <a href="vote.php" class="cta"> Vote pour ton groupe préféré!</a>
       </div>
     </section>
+    <section class="section">
+      <div>
+        <a href="discographie.php" class="cta">Discographie</a>
+      </div>
+    </section>
 
   </main>
 

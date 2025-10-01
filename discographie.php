@@ -7,6 +7,7 @@
         <meta charset="utf-8">
 
         <title>Mon Blog</title>
+        <link rel="stylesheet" href="style.css" />
         <link rel="stylesheet" href="albums.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com">  <!-- prépare le navigateur à établir une connexion avec les URL qui fournissent la police-->
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,15 +17,9 @@
 
     </head>
     <body>
-        <header>
-        
-            <nav>
-                <ul class="menu collection">
-                    <li><a href="acceuil.html" > Retour à l'accueil </a></li>
-                    <li><a href="panier_d_achat.html"> Mon panier</a></li>   
-                </ul>
-            </nav>
-        </header>
+
+          <?php require_once(__DIR__ . '/header.php'); ?>
+       
         <main>
         
         <h1> Toute ma collection </h1>
@@ -36,13 +31,7 @@
         
        
      </main>
-        <footer>
-            <nav>
-                <ul class="footer">
-                    <li> Projet fil rouge Cyril Baqué 4.0.1 </li>
-                    <li><a href="https://www.uha4point0.fr/" target="_blank"><img src="images/4.0.png" alt="logo uha 4.0"></a></li>   
-                </ul>
-            </nav>
-        </footer>
+        <?php require_once(__DIR__ . '/footer.php'); ?>
+
     </body>
 </html>
