@@ -2,19 +2,41 @@
 const reponse = await fetch("albums.json");
 const albums = await reponse.json();
 
-const album = albums[0];
+
+
+for ( let i = 0 ; i < albums.length ; i++ ){
+
+const albumData = albums[i];
+//conteneur pour un album
+const blocAlbum = document.createElement ("div");
+blocAlbum.classList.add("albumCard");
+
 const couvertureAlbum = document.createElement ("img");
-couvertureAlbum.src = album.couverture ?? "couverture manquante)";
-const nomAlbum = document.createElement ("h2");
-nomAlbum.innerText = album.nom ?? "(nom manquant)";
-const sortieAlbum = document.createElement ("p");
-sortieAlbum.innerText = album.sortie ?? "(année manquante)";
-const pistesAlbum = document.createElement ("p");
-pistesAlbum.innerText = album.pistes ?? "(nombre de pistes non trouvé)";
+couvertureAlbum.classList.add("imgCSS");
 
+const listeInfo = document.createElement ("ul");
+couvertureAlbum.src = albumData.couverture ?? "couverture manquante";
+const nomAlbum = document.createElement ("li");
+nomAlbum.innerText = "Nom: "+albumData.nom ?? "(nom manquant)";
+const sortieAlbum = document.createElement ("li");
+sortieAlbum.innerText = "Sortie en: "+albumData.sortie ?? "(année manquante)";
+const pistesAlbum = document.createElement ("li");
+pistesAlbum.innerText ="Nd de pistes: "+albumData.pistes ?? "(nombre de pistes non trouvé)";
 
+// je recupère la section qui recevra les albums
 const ficheAlbum = document.querySelector(".fiche_album");
-ficheAlbum.appendChild(couvertureAlbum);
-ficheAlbum.appendChild(nomAlbum);
-ficheAlbum.appendChild(sortieAlbum);
-ficheAlbum.appendChild(pistesAlbum);
+
+// Je lie blocAlbum à fiche_album
+ficheAlbum.appendChild(blocAlbum);
+
+// je lie la couverture et la liste au bloc
+blocAlbum.appendChild(couvertureAlbum);
+blocAlbum.appendChild(listeInfo);
+
+// je les elements de la liste a ul
+
+listeInfo.appendChild(nomAlbum);
+listeInfo.appendChild(sortieAlbum);
+listeInfo.appendChild(pistesAlbum);
+
+}
