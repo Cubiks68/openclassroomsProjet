@@ -1,5 +1,5 @@
 // Récupération des pièces depuis le fichier JSON
-const reponse = await fetch("albums.json");
+const reponse = await fetch("https://filrouge.uha4point0.fr/V2/music/albums");
 const albums = await reponse.json();
 
 
