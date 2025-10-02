@@ -1,15 +1,27 @@
 :root {
-  --main-color: hsl(238, 30%, 17%);
-  --back-color: rgba(250, 235, 215);
+  --main-color: linear-gradient(60deg,#c9b2c5cc,#afb6e5cc);
+  --back-color: rgba(250, 235, 215, 0.5);
   --text-color: black;
+}
+html, body {
+  height: 100%;       /* prend toute la hauteur */
+  margin: 0;          /* supprime les marges par défaut */
 }
 
 body {
   font-family: "Manrope", sans-serif;
   font-size: 1em;
-  background-color: var(--main-color);
+  background: var(--main-color);
   color: cornsilk;
+  display: flex;
+  flex-direction: column;   /* aligne en colonne */
+  min-height: 100vh;        /* au moins la hauteur de la fenêtre */
 }
+
+main {
+  flex: 1;   /* prend tout l’espace disponible */
+}
+
 .section {
   margin-top: 20px;
   margin-bottom: 20px;
@@ -31,9 +43,6 @@ h1 {
   font-size: 3em;
   text-align: center;
   border-radius: 20px;
-}
-.presentation {
-  text-align: center;
 }
 
 p {
@@ -58,66 +67,7 @@ a {
 a:hover {
   text-decoration: underline;
 }
-.cta {
-  background: linear-gradient(rgb(189, 174, 153), rgb(250, 235, 215));
-  color: var(--text-color);
-  border-radius: 20px;
-  font-size: 2em;
-  padding: 20px 30px;
-  display: flex;
-  margin-left: 300px;
-  margin-right: 300px;
-  
 
-}
-.classement {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  height: 600px;
-  background-color: var(--back-color);
-  align-items: center;
-  flex-wrap: wrap;
-  padding: 50px;
-  border-radius: 20px;
-  color: var(--text-color);
-}
-  
-.top1 {
-  display: block;
-  position: relative;
-  bottom: 18%;
-
-}
-
-.couronne {
-  display: block;
-  margin: auto;
-  width: 30%;
-  height: 30%;
-}
-.winner {
-  display: block;
-  margin: auto;
-}
-
-.top2 {
-  text-align: center;
-  position: relative;
-  left: 120px;
-}
-.top3 {
-  text-align: center;
-  position: relative;
-  right: 120px;
-}
-
-.conteneur {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  
-}
 .box {
   color: var(--text-color);
   background-color: var(--back-color);

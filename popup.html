@@ -8,19 +8,22 @@
     <title>popup</title>
 </head>
 <body>
+    <button onclick="openPopup()" class="openPopup">ouvrir le popup</button>
 
     <div class="overlay_popup">
 
         <div class="content_popup">
-
+        <button onclick="openPopup()">x</button>
         </div>  
 
     </div> 
 
     
     <script>
-
-
+        const openPopup = () => {
+            const popup = document.querySelector(".overlay_popup");
+            popup.classList.toggle('activePopup')
+        }
     </script>
 </body>
 </html>

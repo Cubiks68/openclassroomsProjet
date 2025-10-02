@@ -6,6 +6,7 @@
   <meta charset="utf-8" />
 
   <title>Mon Blog</title>
+  <link rel="stylesheet" href="accueil.css" />
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <!-- prépare le navigateur à établir une connexion avec les URL qui fournissent la police-->
@@ -71,7 +72,7 @@
     </section>
     <section class="section">
       <div>
-        <a href="discographie.php" class="cta">Discographie</a>
+        <a  class="cta" href="albums.php" >Discographie</a>
       </div>
     </section>
 

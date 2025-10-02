@@ -20,15 +20,17 @@
 
   <?php require_once(__DIR__ . '/header.php'); ?>
 
-  <section class="section">
-    <h1>Vote pour ton groupe préféré</h1>
+  <main>
+    <section class="section">
+      <h1>Vote pour ton groupe préféré</h1>
 
-  </section>
+    </section>
 
-  <div class="conteneur">
-    <?php require_once(__DIR__ . '/groupes.php'); ?>
-  </div>
-
+    <div class="conteneur">
+      <?php require_once(__DIR__ . '/groupes.php'); ?>
+    </div>
+  </main>
+  
   <?php require_once(__DIR__ . '/footer.php'); ?>
 
 </body>

@@ -7,13 +7,23 @@
 
 
 .groupe_card{
-  background-color: var(--card-color) ;
+  /* background-color: var(--card-color) ;
   /* display: inline-block; */
-  width: 300px; 
+  /* width: 300px; 
   border-radius: 20px;
-  justify-content: space-between;
-}
+  justify-content: space-between; */
+ border: 1px solid black;
+ border-radius: 20px;
+ background-color: rgb(211, 201, 219);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ padding: 20px;
+ color: black;
+} 
 
 .conteneur {
-    display: block;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
