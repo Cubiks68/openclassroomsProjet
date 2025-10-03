@@ -26,7 +26,7 @@
 
     </section>
 
-    <div class="conteneur">
+    <div class="fiche_groupe">
       <?php require_once(__DIR__ . '/groupes.php'); ?>
     </div>
   </main>

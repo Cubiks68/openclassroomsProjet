@@ -2,36 +2,38 @@
 
 <html lang="fr">
 
-    <head>
+<head>
 
-        <meta charset="utf-8">
+    <meta charset="utf-8">
 
-        <title>Mon Blog</title>
-        <link rel="stylesheet" href="style.css" />
-        <link rel="stylesheet" href="albums.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com">  <!-- prépare le navigateur à établir une connexion avec les URL qui fournissent la police-->
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Manrope&family=Montserrat&display=swap" rel="stylesheet">
-        <script type="module" src="albums.js" defer></script>
+    <title>Mon Blog</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="albums.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- prépare le navigateur à établir une connexion avec les URL qui fournissent la police-->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope&family=Montserrat&display=swap" rel="stylesheet">
+    <script type="module" src="albums.js" defer></script>
 
 
-    </head>
-    <body>
+</head>
 
-          <?php require_once(__DIR__ . '/header.php'); ?>
-       
-        <main>
-        
+<body>
+
+    <?php require_once(__DIR__ . '/header.php'); ?>
+
+    <main>
+
         <h1> Toute ma collection </h1>
         <section class="fiche_album">
-        
-        </section>
-        
-       
-        
-       
-     </main>
-        <?php require_once(__DIR__ . '/footer.php'); ?>
 
-    </body>
+        </section>
+
+
+
+
+    </main>
+    <?php require_once(__DIR__ . '/footer.php'); ?>
+
+</body>
+
 </html>

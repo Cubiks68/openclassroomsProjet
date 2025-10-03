@@ -2,7 +2,8 @@
 const reponse = await fetch("https://filrouge.uha4point0.fr/V2/music/albums");
 const albums = await reponse.json();
 
-
+// je recupère la section qui recevra les albums
+const ficheAlbum = document.querySelector(".fiche_album");
 
 for ( let i = 0 ; i < albums.length ; i++ ){
 
@@ -23,8 +24,7 @@ sortieAlbum.innerText = "Sortie en: "+albumData.sortie ?? "(année manquante)";
 const pistesAlbum = document.createElement ("li");
 pistesAlbum.innerText ="Nd de pistes: "+albumData.pistes ?? "(nombre de pistes non trouvé)";
 
-// je recupère la section qui recevra les albums
-const ficheAlbum = document.querySelector(".fiche_album");
+
 
 // Je lie blocAlbum à fiche_album
 ficheAlbum.appendChild(blocAlbum);
@@ -40,3 +40,9 @@ listeInfo.appendChild(sortieAlbum);
 listeInfo.appendChild(pistesAlbum);
 
 }
+
+// Selectioner les albums de l'API en fonction de l'artiste
+albums.forEach(album => {
+if (album["artiste"]=== 1)
+console.log(album)
+}); 
