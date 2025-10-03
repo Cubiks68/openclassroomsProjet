@@ -17,7 +17,7 @@ fi
 
 
 #vérifier que Xampp est présent sur le serveur 
- if [ ! -d "$XAMPP_PATH" ]; then 
+if [ ! -d "$XAMPP_PATH" ]; then 
         echo "XAMPP absent "
         exit 1
     else 
@@ -35,7 +35,6 @@ else
 fi
 
 
- 
 if [ ! -d "$DEPLOY_SITE" ]; then
     git clone -b "$BRANCH" "$GIT_REPO" "$DEPLOY_SITE"
         if [ "$?" -eq 0 ]; then
