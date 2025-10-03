@@ -18,13 +18,15 @@ $result = json_decode($data, true);
 
 
 foreach ($result as $groupe) {
- echo "<ul class= groupe_card>";
- echo "<li> Nom : " . htmlspecialchars($groupe['nom'] ?? "") ."</li>";
- echo "<li> Chanteur : " . htmlspecialchars($groupe['chanteur'] ?? 'inconnu')  ." </li>";
- echo "<li> Origin : " . htmlspecialchars($groupe['origin'] ?? 'Non renseigné')."</li>";
- echo "</ul>";
- $idGroupe = $groupe["id"];
- echo "$idGroupe";
+    $idGroupe = $groupe["id"];
+    echo "<section class= groupe_card>";
+    echo "<ul>";
+    echo "<li> Nom : " . htmlspecialchars($groupe['nom'] ?? "") ."</li>";
+    echo "<li> Chanteur : " . htmlspecialchars($groupe['chanteur'] ?? 'inconnu')  ." </li>";
+    echo "<li> Origin : " . htmlspecialchars($groupe['origin'] ?? 'Non renseigné')."</li>";
+    echo "</ul>";
+    echo "<button data-id =".$idGroupe." >Discographie</button>";
+    echo "</section>";
 }
 
 
