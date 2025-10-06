@@ -20,17 +20,18 @@
     display: flex !important;
 }
 
-
-
 .content_popup{
-    min-width: 800px;
-    max-width: 1600px;
+    
     padding: 40px;
-    background-color: white;
+    background-color: rgb(158, 167, 206);
     border-radius: 20px;
     position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
 
 }
+
 .content_popup button{
     border: 0px;
     background-color: white;
@@ -44,14 +45,37 @@
     justify-content: center;
     position: absolute;
     right : 0;
-    top :-50px;
+    top : -50px;
     line-height: 1;
     cursor:pointer;
-}
-.openPopup{
-    padding: 20px 40px;
-    font-weight: 700;
-    font-size: 1.25rem;
+    z-index: 10;
 }
 
+.fiche_album {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    padding: 20px;
 
+}
+
+.albumCard{
+    border: 1px solid black;
+    border-radius: 20px;
+    background-color: rgb(211, 201, 219);
+    display: flex;
+    flex-direction:column;
+    align-items: center;
+    padding: 20px;
+    color: rgb(0, 0, 0);
+
+}
+
+.imgCSS {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: auto;
+}

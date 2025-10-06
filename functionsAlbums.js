@@ -1,46 +1,82 @@
-export function afficheDiscographie(albums) {
-    const ficheAlbum = document.querySelector(".fiche_album");
-    for (let i = 0; i < albums.length; i++) {
-        const albumData = albums[i];
-
-        // Je lie blocAlbum à fiche_album
-        let album = afficheAlbum(albumData)
-        ficheAlbum.appendChild(album);
-    }
-}
-
-export async function appelAPI (url){
-    const reponse = await fetch(url);
-    const albums = await reponse.json();
-    return albums;
-}
 
 function afficheAlbum(albumData){
+
     //conteneur pour un album
     const blocAlbum = document.createElement("div");
     blocAlbum.classList.add("albumCard");
 
     const couvertureAlbum = document.createElement("img");
     couvertureAlbum.classList.add("imgCSS");
+    couvertureAlbum.src = albumData.couverture ??"";
+    couvertureAlbum.onerror = function() {
+        this.alt = "Couverture manquante";
+    };
     blocAlbum.appendChild(couvertureAlbum);
 
     const listeInfo = document.createElement("ul");
-    couvertureAlbum.src = albumData.couverture ?? "couverture manquante";
+    
     blocAlbum.appendChild(listeInfo);
 
     const nomAlbum = document.createElement("li");
-    nomAlbum.innerText = "Nom: " + albumData.nom ?? "(nom manquant)";
+    nomAlbum.innerText = "Nom: " + (albumData.nom ?? "(nom manquant)");
     listeInfo.appendChild(nomAlbum);
 
     const sortieAlbum = document.createElement("li");
     sortieAlbum.innerText =
-    "Sortie en: " + albumData.sortie ?? "(année manquante)";
+    "Sortie en: " + (albumData.sortie ?? "(année manquante)");
     listeInfo.appendChild(sortieAlbum);
 
     const pistesAlbum = document.createElement("li");
     pistesAlbum.innerText =
-    "Nd de pistes: " + albumData.pistes ?? "(nombre de pistes non trouvé)";
+    "Nd de pistes: " + (albumData.pistes ?? "(nombre de pistes non trouvé)");
     listeInfo.appendChild(pistesAlbum);
 
     return blocAlbum;
 }
+
+function afficheDiscographie(albums, id_group) {
+    const ficheAlbum = document.querySelector(".fiche_album");
+    ficheAlbum.innerHTML = ""; //vide avant d'ajouter
+    for (let i = 0; i < albums.length; i++) {
+        const albumData = albums[i];
+        if ( id_group === albumData['artiste']){
+            const album = afficheAlbum(albumData);
+            ficheAlbum.appendChild(album);
+        }
+            
+//if(id_groupe est egal à id_group de album data)
+        // Je lie blocAlbum à fiche_album
+        
+    }
+}
+
+async function appelAPI (url){
+    const reponse = await fetch(url);
+    const albums = await reponse.json();
+    return albums;
+}
+
+
+async function openPopup(id_group){
+    const popup = document.querySelector(".overlay_popup");
+    popup.classList.add('activePopup')
+
+    try{
+    const albums = await appelAPI("https://filrouge.uha4point0.fr/V2/music/albums");
+    afficheDiscographie(albums,id_group);
+
+    }
+    catch (error){
+        ficheAlbum.innerHTML = "<p>Erreur de chargement des albums 😕</p>";
+        console.error(error)
+
+    }
+    
+
+}
+function closePopup (){
+    const popup = document.querySelector(".overlay_popup");
+    popup.classList.remove('activePopup')
+    
+}
+

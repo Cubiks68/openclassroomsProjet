@@ -6,6 +6,7 @@
   <meta charset="utf-8" />
 
   <title>Mon Blog</title>
+  <link rel="stylesheet" href="popup.css"  />
   <link rel="stylesheet" href="vote.css" />
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,6 +15,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Manrope&family=Montserrat&display=swap"
     rel="stylesheet" />
+  <script src="functionsAlbums.js" defer></script>
 </head>
 
 <body>
@@ -29,6 +31,20 @@
     <div class="fiche_groupe">
       <?php require_once(__DIR__ . '/groupes.php'); ?>
     </div>
+
+    <section>
+      <div class="overlay_popup">
+        <div class="content_popup">
+          <div class="fiche_album">
+
+          </div>
+
+          <button onclick="closePopup()">x</button>
+        </div>
+      </div> 
+    </section>  
+
+    
   </main>
   
   <?php require_once(__DIR__ . '/footer.php'); ?>

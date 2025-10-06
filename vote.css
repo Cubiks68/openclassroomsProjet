@@ -14,11 +14,7 @@ grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 
 
 .groupe_card{
-  /* background-color: var(--card-color) ;
-  /* display: inline-block; */
-  /* width: 300px; 
-  border-radius: 20px;
-  justify-content: space-between; */
+
  border: 1px solid black;
  border-radius: 20px;
  background-color: rgb(211, 201, 219);
