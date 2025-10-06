@@ -1,3 +1,4 @@
+const { createElement } = require("react");
 
 function afficheAlbum(albumData){
 
@@ -30,6 +31,7 @@ function afficheAlbum(albumData){
     pistesAlbum.innerText =
     "Nd de pistes: " + (albumData.pistes ?? "(nombre de pistes non trouvé)");
     listeInfo.appendChild(pistesAlbum);
+    
 
     return blocAlbum;
 }
@@ -37,17 +39,25 @@ function afficheAlbum(albumData){
 function afficheDiscographie(albums, id_group) {
     const ficheAlbum = document.querySelector(".fiche_album");
     ficheAlbum.innerHTML = ""; //vide avant d'ajouter
+    let j_ai_un_album = 0;
     for (let i = 0; i < albums.length; i++) {
         const albumData = albums[i];
-        if ( id_group === albumData['artiste']){
+        if ( id_group == albumData['artiste']){
             const album = afficheAlbum(albumData);
             ficheAlbum.appendChild(album);
+            j_ai_un_album = 1;
+
         }
-            
-//if(id_groupe est egal à id_group de album data)
-        // Je lie blocAlbum à fiche_album
         
     }
+    if (j_ai_un_album == 0){
+    const afficheAlbumError = document.createElement ("p");
+    afficheAlbumError.innerText = "Album introuvable 😕";
+    ficheAlbum.appendChild(afficheAlbumError);
+
+    }
+
+
 }
 
 async function appelAPI (url){
@@ -62,12 +72,12 @@ async function openPopup(id_group){
     popup.classList.add('activePopup')
 
     try{
-    const albums = await appelAPI("https://filrouge.uha4point0.fr/V2/music/albums");
-    afficheDiscographie(albums,id_group);
+        const albums = await appelAPI("https://filrouge.uha4point0.fr/V2/music/albums");
+        afficheDiscographie(albums,id_group);
 
     }
     catch (error){
-        ficheAlbum.innerHTML = "<p>Erreur de chargement des albums 😕</p>";
+        //ficheAlbum.innerHTML = "<p>Erreur de chargement des albums 😕</p>";
         console.error(error)
 
     }

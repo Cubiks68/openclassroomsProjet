@@ -24,12 +24,12 @@
 
   <main>
     <section class="section">
-      <h1>Vote pour ton groupe préféré</h1>
+      <h1>Liste des groupes</h1>
 
     </section>
 
     <div class="fiche_groupe">
-      <?php require_once(__DIR__ . '/groupes.php'); ?>
+      <?php require_once(__DIR__ . '/affiche_API_groupes.php'); ?>
     </div>
 
     <section>

@@ -25,7 +25,7 @@ foreach ($result as $groupe) {
     echo "<li> Chanteur : " . htmlspecialchars($groupe['chanteur'] ?? 'inconnu')  ." </li>";
     echo "<li> Origin : " . htmlspecialchars($groupe['origin'] ?? 'Non renseigné')."</li>";
     echo "</ul>";
-    echo "<button onclick=openPopup(".$idGroupe.") data-id =".$idGroupe." >Discographie</button>";
+    echo "<button onclick=openPopup(".$idGroupe.") class= boutonDiscographie >Discographie</button>";
     echo "</section>";
 }
 ?>

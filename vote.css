@@ -15,18 +15,25 @@ grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 
 .groupe_card{
 
- border: 1px solid black;
- border-radius: 20px;
- background-color: rgb(211, 201, 219);
- display: flex;
- flex-direction: column;
- align-items: center;
- padding: 20px;
- color: black;
+  border: 1px solid black;
+  border-radius: 20px;
+  background-color: rgb(211, 201, 219);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  color: black;
 } 
 
 .conteneur {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
+}
+
+.boutonDiscographie{
+background-color: rgb(75, 104, 230);
+padding: 10px;
+border-radius: 20px;
+margin-top: 10px;
 }

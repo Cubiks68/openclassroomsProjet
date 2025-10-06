@@ -21,7 +21,7 @@
 
   <main>
     <section class="section">
-      <h1>"Bienvenue jeune entrepreneur"</h1>
+      <h1>"Bienvenue"</h1>
       <div class="presentation">
         <p>
           Sur cette page je vous présente le Top 3 de vos artistes préférés
@@ -67,12 +67,12 @@
 
     <section class="section">
       <div>
-        <a href="vote.php" class="cta"> Vote pour ton groupe préféré!</a>
+        <a href="vote.php" class="cta"> Voir les groupes</a>
       </div>
     </section>
     <section class="section">
       <div>
-        <a  class="cta" href="albums.php" >Discographie</a>
+        <a  class="cta" href="" >Vote pour ton groupe préféré</a>
       </div>
     </section>
 
