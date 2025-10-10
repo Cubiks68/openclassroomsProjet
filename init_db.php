@@ -40,11 +40,21 @@ try {
 
     // création des tables
     $db->exec("
+CREATE TABLE IF NOT EXISTS utilisateurs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(150) UNIQUE 
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+");
+    $db->exec("
 CREATE TABLE IF NOT EXISTS groupes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     chanteur VARCHAR(100),
-    origin VARCHAR(100)
+    origin VARCHAR(100),
+    utilisateur_id INT NOT NULL,
+    FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ");
 
@@ -60,21 +70,12 @@ CREATE TABLE IF NOT EXISTS albums (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ");
 
-$db->exec("
-CREATE TABLE IF NOT EXISTS utilisateurs (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(100) NOT NULL,
-    password VARCHAR(150) NOT NULL,
-    email VARCHAR(150) UNIQUE,
-    groupes_id INT 
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-");
 
 $db->exec("
 CREATE TABLE IF NOT EXISTS genres (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR (100) NOT NULL
-    );
+    )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ");
 
 $db->exec("
