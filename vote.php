@@ -35,7 +35,7 @@
     <section>
       <div class="overlay_popup">
         <div class="content_popup">
-          <div class="fiche_album">
+          <div id= "fiche_album" class="fiche_album">
 
           </div>
 

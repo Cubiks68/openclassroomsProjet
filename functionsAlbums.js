@@ -37,7 +37,7 @@ function afficheAlbum(albumData){
 }
 
 function afficheDiscographie(albums, id_group) {
-    const ficheAlbum = document.querySelector(".fiche_album");
+    const ficheAlbum = document.querySelector("#fiche_album");
     ficheAlbum.innerHTML = ""; //vide avant d'ajouter
     let j_ai_un_album = 0;
     for (let i = 0; i < albums.length; i++) {
@@ -51,9 +51,9 @@ function afficheDiscographie(albums, id_group) {
         
     }
     if (j_ai_un_album == 0){
-    const afficheAlbumError = document.createElement ("p");
-    afficheAlbumError.innerText = "Album introuvable 😕";
-    ficheAlbum.appendChild(afficheAlbumError);
+        const afficheAlbumError = document.createElement ("p");
+        afficheAlbumError.innerText = "Album introuvable 😕";
+        ficheAlbum.appendChild(afficheAlbumError);
 
     }
 
