@@ -12,12 +12,12 @@ $data = curl_exec($curl);
 curl_close($curl);// on ferme la session curl $curl n'est plus utilisable
 
 
-$result = json_decode($data, true); 
+$groupes = json_decode($data, true); 
 // Converti le json en tableau php et on le stock dans $result
 
 
 
-foreach ($result as $groupe) {
+foreach ($groupes as $groupe) {
     $idGroupe = $groupe["id"];
     echo "<section class= groupe_card>";
     echo "<ul>";
