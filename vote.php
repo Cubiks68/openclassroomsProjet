@@ -25,6 +25,13 @@
   <main>
     <section class="section">
       <h1>Liste des groupes</h1>
+    <section>
+      <div>
+        <button class= btn_actualisation id= "Actualisation_album">
+          Actualiser les albums
+        </button>
+      </div>
+    </section>
 
     </section>
 

@@ -95,7 +95,7 @@ try {
 
     // création des tables
     $db->exec("
-CREATE TABLE IF NOT EXISTS utilisateurs (
+    CREATE TABLE IF NOT EXISTS utilisateurs (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     password VARCHAR(255) NOT NULL,
@@ -154,6 +154,22 @@ CREATE TABLE IF NOT EXISTS albums_genres (
 
     echo "✅ Tables créées avec succès <br>";
 
+    // Désactiver temporairement les vérifications de clé étrangère
+    $db->exec("SET FOREIGN_KEY_CHECKS = 0;");
+
+    // Vider toutes les tables dans le bon ordre
+    $db->exec("TRUNCATE TABLE albums_genres");
+    $db->exec("TRUNCATE TABLE albums");
+    $db->exec("TRUNCATE TABLE groupes");
+    $db->exec("TRUNCATE TABLE genres");
+    $db->exec("TRUNCATE TABLE votes");
+    $db->exec("TRUNCATE TABLE utilisateurs");
+
+    // Réactiver les vérifications
+    $db->exec("SET FOREIGN_KEY_CHECKS = 1;");
+
+    echo "🧹 Toutes les tables ont été vidées avec succès<br>";
+
     // Préparer une requête SQL avec des placeholders nommés
 
     $sqlGroupe = "INSERT INTO groupes (id,  nom, chanteur, origin) VALUES (:id, :nom, :chanteur, :origin )";
@@ -176,14 +192,14 @@ CREATE TABLE IF NOT EXISTS albums_genres (
 
     // On boucle sur chaque album récupéré via l'API
     foreach ($albums as $album) {
-        if (Validate_album($album)) { 
+        if (Validate_album($album)) {
             $stmtAlbum->execute([
                 ':id' => $album['id'],
-                ':groupe_id' => $album['artiste'], 
+                ':groupe_id' => $album['artiste'],
                 ':nom' => $album['nom'],
                 ':pistes' => $album['pistes'],
                 ':sortie' => $album['sortie'],
-                ':couverture' => $album['couverture'] 
+                ':couverture' => $album['couverture']
             ]);
         }
     }
@@ -191,54 +207,50 @@ CREATE TABLE IF NOT EXISTS albums_genres (
 
     $sqlGenre = "INSERT IGNORE INTO genres (nom) VALUES (:nom)";
     $stmtGenre = $db->prepare($sqlGenre);
-    $genres_uniques = []; 
+    $genres_uniques = [];
 
-        foreach ($albums as $album) {
-            if (isset($album['genre']) && is_array($album['genre'])) { // sécurité
-                foreach ($album['genre'] as $genre) {
+    foreach ($albums as $album) {
+        if (isset($album['genre']) && is_array($album['genre'])) { // sécurité
+            foreach ($album['genre'] as $genre) {
                 $genres_uniques[$genre] = true; // on stocke le genre comme clé (pas de doublon)
+            }
         }
     }
-}
 
-// On récupère uniquement les noms des genres
+    // On récupère uniquement les noms des genres
     $genres_uniques = array_keys($genres_uniques); // transforme les clefs du tableau en valeur
     foreach ($genres_uniques as $nom_genre) {
         $stmtGenre->execute([
-            ':nom'=>$nom_genre
+            ':nom' => $nom_genre
         ]);
-        
     }
     echo "✅ Table 'genres' remplie avec succès<br>";
 
     $sqlAlbums_Genres = "INSERT IGNORE INTO albums_genres(album_id,genre_id) VALUES (:album_id, :genre_id)";
-    $stmtAlbums_Genres = $db-> prepare($sqlAlbums_Genres);
+    $stmtAlbums_Genres = $db->prepare($sqlAlbums_Genres);
 
     $sqlSelect_Genres = "SELECT id FROM genres WHERE nom = :nom";
     $stmtSelect_Genres = $db->prepare($sqlSelect_Genres);
 
     foreach ($albums as $album) {
-            if (isset($album['genre']) && is_array($album['genre'])) { 
-                $album_id = $album['id'];
-                foreach ($album['genre']as $nom_genre) { 
-                    $stmtSelect_Genres->execute([':nom'=>$nom_genre]); //renvoie la ligne de la table correspondante dnas le curseur PDO (pas dans une variable)
-                    $genre = $stmtSelect_Genres->fetch(PDO::FETCH_ASSOC);// permet de lire la ligne est de la mettre s/f de tableau
+        if (isset($album['genre']) && is_array($album['genre'])) {
+            $album_id = $album['id'];
+            foreach ($album['genre'] as $nom_genre) {
+                $stmtSelect_Genres->execute([':nom' => $nom_genre]); //renvoie la ligne de la table correspondante dnas le curseur PDO (pas dans une variable)
+                $genre = $stmtSelect_Genres->fetch(PDO::FETCH_ASSOC); // permet de lire la ligne est de la mettre s/f de tableau
 
-                    if ($genre && isset($genre['id'])){
-                        $genre_id=$genre['id'];
-                    }
-                    $stmtAlbums_Genres->execute([
-
-                    ':album_id'=>$album_id, 
-                    ':genre_id'=>$genre_id
-                ]);
-                    
+                if ($genre && isset($genre['id'])) {
+                    $genre_id = $genre['id'];
                 }
-                
-    }
-}
-    
+                $stmtAlbums_Genres->execute([
 
+                    ':album_id' => $album_id,
+                    ':genre_id' => $genre_id
+                ]);
+            }
+        }
+    }
+    echo "✅ Table 'albums_genres' remplie avec succès<br>";
 } catch (PDOException $e) {
     die("Erreur: " . $e->getMessage());
 }

@@ -18,14 +18,14 @@ $groupes = json_decode($data, true);
 
 
 foreach ($groupes as $groupe) {
-    $idGroupe = $groupe["id"];
+    
     echo "<section class= groupe_card>";
     echo "<ul>";
     echo "<li> Nom : " . htmlspecialchars($groupe['nom'] ?? "") ."</li>";
     echo "<li> Chanteur : " . htmlspecialchars($groupe['chanteur'] ?? 'inconnu')  ." </li>";
     echo "<li> Origin : " . htmlspecialchars($groupe['origin'] ?? 'Non renseigné')."</li>";
     echo "</ul>";
-    echo "<button onclick=openPopup(".$idGroupe.") class= boutonDiscographie >Discographie</button>";
+    echo "<button onclick=openPopup(".htmlspecialchars($groupe['id']).") class= boutonDiscographie >Discographie</button>";
     echo "</section>";
 }
 ?>

@@ -1,5 +1,3 @@
-const { createElement } = require("react");
-
 function afficheAlbum(albumData){
 
     //conteneur pour un album
@@ -89,4 +87,33 @@ function closePopup (){
     popup.classList.remove('activePopup')
     
 }
+
+const btn_actu = document.getElementById("Actualisation_album");
+
+btn_actu.addEventListener('click', async function() {
+    const confirmation = confirm("⚠️ Voulez-vous vraiment réinitialiser la base de données ?\nCette action est irréversible !");
+    
+    if (!confirmation) {
+        console.log("Réinitialisation annulée par l'utilisateur.");
+        return;
+    }
+
+    console.log("Réinitialisation confirmée, exécution du script PHP...");
+
+    try {
+        const response = await fetch('init_db.php', { method: 'POST' });
+        const data = await response.text();
+
+        console.log("Réponse du serveur :", data);
+        alert("✅ Base de données réinitialisée avec succès !");
+
+        // 🔄 Rafraîchir la page automatiquement
+        location.reload();
+
+    } catch (error) {
+        console.error("Erreur lors de la requête :", error);
+        alert("❌ Erreur lors de la réinitialisation de la base de données !");
+    }
+});
+
 
