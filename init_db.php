@@ -162,8 +162,8 @@ CREATE TABLE IF NOT EXISTS albums_genres (
     $db->exec("TRUNCATE TABLE albums");
     $db->exec("TRUNCATE TABLE groupes");
     $db->exec("TRUNCATE TABLE genres");
-    $db->exec("TRUNCATE TABLE votes");
-    $db->exec("TRUNCATE TABLE utilisateurs");
+    // $db->exec("TRUNCATE TABLE votes");
+    // $db->exec("TRUNCATE TABLE utilisateurs");
 
     // Réactiver les vérifications
     $db->exec("SET FOREIGN_KEY_CHECKS = 1;");

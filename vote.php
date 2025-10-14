@@ -25,12 +25,8 @@
   <main>
     <section class="section">
       <h1>Liste des groupes</h1>
-    <section>
-      <div>
-        <button class= btn_actualisation id= "Actualisation_album">
-          Actualiser les albums
-        </button>
-      </div>
+    <section class="section_reinit">
+        <img src="./images/reinitialiser.png" title="Réinitialisation de la base de donnée" alt="Réinitialisation de la base de donnée" class= "btn_actualisation" id= "Actualisation_album">
     </section>
 
     </section>
