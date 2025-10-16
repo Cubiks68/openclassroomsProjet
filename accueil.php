@@ -6,8 +6,8 @@
   <meta charset="utf-8" />
 
   <title>Mon Blog</title>
-  <link rel="stylesheet" href="accueil.css" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/accueil.css" />
+  <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <!-- prépare le navigateur à établir une connexion avec les URL qui fournissent la police-->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,7 @@
 </head>
 
 <body>
-  <?php require_once(__DIR__ . '/header.php'); ?>
+  <?php require_once(__DIR__ . '/fonction_php/header.php'); ?>
 
   <main>
     <section class="section">
@@ -67,18 +67,18 @@
 
     <section class="section">
       <div>
-        <a href="vote.php" class="cta"> Voir les groupes</a>
+        <a href="collection.php" class="cta"> Voir la collection</a>
       </div>
     </section>
     <section class="section">
       <div>
-        <a  class="cta" href="" >Vote pour ton groupe préféré</a>
+        <a  class="cta" href="vote.php" >Vote pour ton groupe préféré</a>
       </div>
     </section>
 
   </main>
 
-  <?php require_once(__DIR__ . '/footer.php'); ?>
+  <?php require_once(__DIR__ . '/fonction_php/footer.php'); ?>
 
 </body>
 

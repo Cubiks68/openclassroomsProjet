@@ -40,7 +40,7 @@ function afficheDiscographie(albums, id_group) {
     let j_ai_un_album = 0;
     for (let i = 0; i < albums.length; i++) {
         const albumData = albums[i];
-        if ( id_group == albumData['artiste']){
+        if ( id_group == albumData['groupe_id']){
             const album = afficheAlbum(albumData);
             ficheAlbum.appendChild(album);
             j_ai_un_album = 1;
@@ -60,7 +60,8 @@ function afficheDiscographie(albums, id_group) {
 
 async function appelAPI (url){
     const reponse = await fetch(url);
-    const albums = await reponse.json();
+    const albums = await reponse.json(); //decode le json en tableau
+
     return albums;
 }
 
@@ -70,8 +71,9 @@ async function openPopup(id_group){
     popup.classList.add('activePopup')
 
     try{
-        const albums = await appelAPI("https://filrouge.uha4point0.fr/V2/music/albums");
+        const albums = await appelAPI("http://localhost/tests/fil_rouge/api/api_albums.php");
         afficheDiscographie(albums,id_group);
+        console.log(albums)
 
     }
     catch (error){
@@ -101,7 +103,7 @@ btn_actu.addEventListener('click', async function() {
     console.log("Réinitialisation confirmée, exécution du script PHP...");
 
     try {
-        const response = await fetch('init_db.php', { method: 'POST' });
+        const response = await fetch('admin_site/init_db.php', { method: 'POST' });
         const data = await response.text();
 
         console.log("Réponse du serveur :", data);

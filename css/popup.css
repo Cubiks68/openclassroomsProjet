@@ -26,15 +26,19 @@
     background-color: rgb(158, 167, 206);
     border-radius: 20px;
     position: relative;
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 3fr;
+
     justify-content: space-between;
+    max-width: 80vw;
+    max-height: 80vh;
+    overflow:auto;
 
 }
 
 .content_popup button{
     border: 0px;
-    background-color: white;
+    background-color:  rgb(158, 167, 206);
     color: rgb(0, 0, 0);
     font-size: 2rem ;
     width: 40px;
@@ -43,12 +47,13 @@
     display: flex;
     align-content: center;
     justify-content: center;
-    position: absolute;
-    right : 0;
-    top : -50px;
+    position: fixed;
+    right : 10px;
+    top : 10px;
     line-height: 1;
     cursor:pointer;
     z-index: 10;
+
 }
 
 .fiche_album {
@@ -56,7 +61,8 @@
     flex-direction: row;
     gap: 20px;
     padding: 20px;
-
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .albumCard{

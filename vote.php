@@ -3,54 +3,36 @@
 <html lang="fr">
 
 <head>
-  <meta charset="utf-8" />
 
-  <title>Mon Blog</title>
-  <link rel="stylesheet" href="popup.css"  />
-  <link rel="stylesheet" href="vote.css" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <!-- prépare le navigateur à établir une connexion avec les URL qui fournissent la police-->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope&family=Montserrat&display=swap"
-    rel="stylesheet" />
-  <script src="functionsAlbums.js" defer></script>
+    <meta charset="utf-8">
+
+    <title>Mon Blog</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="albums.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- prépare le navigateur à établir une connexion avec les URL qui fournissent la police-->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope&family=Montserrat&display=swap" rel="stylesheet">
+    <script type="module" src="albums.js" defer></script>
+
+
 </head>
 
 <body>
 
-  <?php require_once(__DIR__ . '/header.php'); ?>
+    <?php require_once(__DIR__ . '/header.php'); ?>
 
-  <main>
-    <section class="section">
-      <h1>Liste des groupes</h1>
-    <section class="section_reinit">
-        <img src="./images/icons8.png" title="Réinitialisation de la base de donnée" alt="Réinitialisation de la base de donnée" class= "btn_actualisation" id= "Actualisation_album">
-    </section>
+    <main>
 
-    </section>
+        <h1> Toute ma collection </h1>
+        <section class="fiche_album">
 
-    <div class="fiche_groupe">
-      <?php require_once(__DIR__ . '/affiche_groupes.php'); ?>
-    </div>
+        </section>
 
-    <section>
-      <div class="overlay_popup">
-        <div class="content_popup">
-          <div id= "fiche_album" class="fiche_album">
 
-          </div>
 
-          <button onclick="closePopup()">x</button>
-        </div>
-      </div> 
-    </section>  
 
-    
-  </main>
-  
-  <?php require_once(__DIR__ . '/footer.php'); ?>
+    </main>
+    <?php require_once(__DIR__ . '/footer.php'); ?>
 
 </body>
 

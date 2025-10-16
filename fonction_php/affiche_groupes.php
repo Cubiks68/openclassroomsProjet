@@ -1,7 +1,7 @@
 <?php
 // J'initialise une session curl avec la fonction curl init
 //Je lui passe en paramètre l'url de mon API je stock cette "connexion" dans une variable
-$curl = curl_init("http://localhost/tests/fil_rouge/api_groupes.php");
+$curl = curl_init("http://localhost/tests/fil_rouge/api/api_groupes.php");
 // curl.setopt définit un param pour la session $curl
 //CURLOPT_RETURNTRANSFER, true permet de récupérer la réponse sous forme de chaine de caractères
 
