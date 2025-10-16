@@ -4,7 +4,7 @@ GIT_REPO="ssh://git@git.uha4point0.fr:22222/UHA40/fil-rouge-2024/4.0.1/cyril.baq
 DEPLOY_SITE="/opt/lampp/htdocs/Fil_Rouge_Cyril"
 XAMPP_PATH="/opt/lampp"
 SSH_KEY_PATH="${HOME}/.ssh/id_rsa"
-BRANCH="PRO401-6"
+BRANCH="PRO401-9"
 
 #copier clé SSH sur le serveur 
 #vérifier quelle a bien été copiée
