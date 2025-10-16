@@ -1,7 +1,7 @@
 <?php
 // J'initialise une session curl avec la fonction curl init
 //Je lui passe en paramètre l'url de mon API je stock cette "connexion" dans une variable
-$curl = curl_init("https://filrouge.uha4point0.fr/V2/music/groupes");
+$curl = curl_init("http://localhost/tests/fil_rouge/api_groupes.php");
 // curl.setopt définit un param pour la session $curl
 //CURLOPT_RETURNTRANSFER, true permet de récupérer la réponse sous forme de chaine de caractères
 
@@ -13,7 +13,7 @@ curl_close($curl);// on ferme la session curl $curl n'est plus utilisable
 
 
 $groupes = json_decode($data, true); 
-// Converti le json en tableau php et on le stock dans $result
+// Converti le json en tableau php et on le stock dans $groupes
 
 
 

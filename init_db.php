@@ -4,8 +4,8 @@ define("DBHOST", "localhost");
 define("DBROOT", "root");
 define("DBROOTPASS", "");
 define("DBNAME", "site-vote");
-define("DBUSER", "Cyril");
-define("DBPASS", "vote");
+define("DBADMIN", "Admin_site");
+define("DBPASSADMIN", "admin");     
 define("API_groupes", "https://filrouge.uha4point0.fr/V2/music/groupes");
 define("API_albums", "https://filrouge.uha4point0.fr/V2/music/albums");
 
@@ -62,13 +62,11 @@ function Validate_groupe($groupe)
 }
 
 
-// DSN ( Data Source Name) de Connection 
-$dsn = "mysql:host=" . DBHOST;
 
 // connection à la base
 try {
     //on instancies PDO, $db est un objet PDO,c'est la porte d'entrée vers la bdd, ca sert par la suite a xecuter les requêtes
-    $db = new PDO($dsn, DBROOT, DBROOTPASS);
+    $db = new PDO("mysql:host=" . DBHOST, DBROOT, DBROOTPASS);
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     echo "on est connectés. <br>";
 
@@ -80,18 +78,34 @@ try {
     echo "✅ Base de donnée'" . DBNAME . "'créée ou déja existante. <br>";
 
     // création du nouvel utilisateur
-    $db->exec("CREATE USER IF NOT EXISTS '" . DBUSER . "'@'localhost' IDENTIFIED BY '" . DBPASS . "';");
-    echo "✅ Utilisateur '" . DBUSER . "' vérifié/créé.<br>";
+    $db->exec("CREATE USER IF NOT EXISTS '" . DBADMIN . "'@'localhost' IDENTIFIED BY '" . DBPASSADMIN . "';");
+    echo "✅ Utilisateur '" . DBADMIN . "' vérifié/créé.<br>";
     // attribution des droits sur la bdd
 
-    $db->exec("GRANT ALL PRIVILEGES ON `" . DBNAME . "`.* TO '" . DBUSER . "'@'localhost';");
+    $db->exec("GRANT ALL PRIVILEGES ON `" . DBNAME . "`.* TO '" . DBADMIN . "'@'localhost';");
     $db->exec("FLUSH PRIVILEGES;");
-    echo "✅ Droits attribués à l’utilisateur '" . DBUSER . "'.<br>";
+    echo "✅ Droits attribués à l’utilisateur '" . DBADMIN . "'.<br>";
 
     // reconnexion avec le nouvel utilisateur
-    $db = new PDO("mysql:host=" . DBHOST . ";dbname=" . DBNAME, DBUSER, DBPASS);
+    $db = new PDO("mysql:host=" . DBHOST . ";dbname=" . DBNAME, DBADMIN, DBPASSADMIN);
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    echo "✅ Reconnexion réussie avec l’utilisateur '" . DBUSER . "'.<br>";
+    echo "✅ Reconnexion réussie avec l’utilisateur '" . DBADMIN . "'.<br>";
+
+
+    // Efface les tables
+
+    $db->exec("SET FOREIGN_KEY_CHECKS = 0;");
+
+    $db->exec("DROP TABLE IF EXISTS albums_genres"); // table de liaison
+    $db->exec("DROP TABLE IF EXISTS votes");         // table avec FK vers groupes et utilisateurs
+    $db->exec("DROP TABLE IF EXISTS albums");        // FK vers groupes
+    $db->exec("DROP TABLE IF EXISTS genres");        // indépendante
+    $db->exec("DROP TABLE IF EXISTS groupes");       // FK enfants supprimés
+    $db->exec("DROP TABLE IF EXISTS utilisateurs");  // FK enfants supprimés
+
+    $db->exec("SET FOREIGN_KEY_CHECKS = 1;");
+
+
 
     // création des tables
     $db->exec("
@@ -155,22 +169,24 @@ CREATE TABLE IF NOT EXISTS albums_genres (
     echo "✅ Tables créées avec succès <br>";
 
     // Désactiver temporairement les vérifications de clé étrangère
-    $db->exec("SET FOREIGN_KEY_CHECKS = 0;");
+    //$db->exec("SET FOREIGN_KEY_CHECKS = 0;");
 
     // Vider toutes les tables dans le bon ordre
-    $db->exec("TRUNCATE TABLE albums_genres");
-    $db->exec("TRUNCATE TABLE albums");
-    $db->exec("TRUNCATE TABLE groupes");
-    $db->exec("TRUNCATE TABLE genres");
+    //$db->exec("TRUNCATE TABLE albums_genres");
+    //$db->exec("TRUNCATE TABLE albums");
+    //$db->exec("TRUNCATE TABLE groupes");
+    //$db->exec("TRUNCATE TABLE genres");
     // $db->exec("TRUNCATE TABLE votes");
     // $db->exec("TRUNCATE TABLE utilisateurs");
 
     // Réactiver les vérifications
-    $db->exec("SET FOREIGN_KEY_CHECKS = 1;");
 
-    echo "🧹 Toutes les tables ont été vidées avec succès<br>";
+    //$db->exec("SET FOREIGN_KEY_CHECKS = 1;");
 
-    // Préparer une requête SQL avec des placeholders nommés
+    //echo "🧹 Toutes les tables ont été vidées avec succès<br>";
+
+    
+
 
     $sqlGroupe = "INSERT INTO groupes (id,  nom, chanteur, origin) VALUES (:id, :nom, :chanteur, :origin )";
     $stmtGroupe = $db->prepare($sqlGroupe);
