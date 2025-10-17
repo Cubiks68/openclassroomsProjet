@@ -67,12 +67,17 @@
 
     <section class="section">
       <div>
-        <a href="collection.php" class="cta"> Voir la collection</a>
+        <a href="collection.php" class="cta">Voir les groupes</a>
       </div>
     </section>
     <section class="section">
       <div>
         <a  class="cta" href="vote.php" >Vote pour ton groupe préféré</a>
+      </div>
+    </section>
+    <section class="section">
+      <div>
+        <a  class="cta" href="discographie.php" >Voir la discographie</a>
       </div>
     </section>
 
