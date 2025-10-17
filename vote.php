@@ -8,7 +8,6 @@
 
     <title>Mon Blog</title>
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="albums.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- prépare le navigateur à établir une connexion avec les URL qui fournissent la police-->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope&family=Montserrat&display=swap" rel="stylesheet">
@@ -19,11 +18,11 @@
 
 <body>
 
-    <?php require_once(__DIR__ . '/header.php'); ?>
+    <?php require_once(__DIR__ . '/fonction_php/header.php'); ?>
 
     <main>
 
-        <h1> Toute ma collection </h1>
+        <h1> Vote </h1>
         <section class="fiche_album">
 
         </section>
@@ -32,7 +31,7 @@
 
 
     </main>
-    <?php require_once(__DIR__ . '/footer.php'); ?>
+    <?php require_once(__DIR__ . '/fonction_php/footer.php'); ?>
 
 </body>
 

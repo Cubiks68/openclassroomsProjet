@@ -34,18 +34,17 @@ function afficheAlbum(albumData){
     return blocAlbum;
 }
 
-function afficheDiscographie(albums, id_group) {
+function afficheDiscographie(albums) {
     const ficheAlbum = document.querySelector("#fiche_album");
     ficheAlbum.innerHTML = ""; //vide avant d'ajouter
     let j_ai_un_album = 0;
+    
     for (let i = 0; i < albums.length; i++) {
         const albumData = albums[i];
-        if ( id_group == albumData['groupe_id']){
+        
             const album = afficheAlbum(albumData);
             ficheAlbum.appendChild(album);
             j_ai_un_album = 1;
-
-        }
         
     }
     if (j_ai_un_album == 0){
@@ -66,13 +65,14 @@ async function appelAPI (url){
 }
 
 
-async function openPopup(id_group){
+async function openPopup(id_groupe){
     const popup = document.querySelector(".overlay_popup");
     popup.classList.add('activePopup')
 
+
     try{
-        const albums = await appelAPI("http://localhost/tests/fil_rouge/api/api_albums.php");
-        afficheDiscographie(albums,id_group);
+        const albums = await appelAPI(`./api/api_albums.php?id_groupe=${id_groupe}`);
+        afficheDiscographie(albums);
         console.log(albums)
 
     }
@@ -109,7 +109,7 @@ btn_actu.addEventListener('click', async function() {
         console.log("Réponse du serveur :", data);
         alert("✅ Base de données réinitialisée avec succès !");
 
-        // 🔄 Rafraîchir la page automatiquement
+        
         location.reload();
 
     } catch (error) {

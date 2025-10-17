@@ -96,12 +96,12 @@ try {
 
     $db->exec("SET FOREIGN_KEY_CHECKS = 0;");
 
-    $db->exec("DROP TABLE IF EXISTS albums_genres"); // table de liaison
-    $db->exec("DROP TABLE IF EXISTS votes");         // table avec FK vers groupes et utilisateurs
-    $db->exec("DROP TABLE IF EXISTS albums");        // FK vers groupes
-    $db->exec("DROP TABLE IF EXISTS genres");        // indépendante
-    $db->exec("DROP TABLE IF EXISTS groupes");       // FK enfants supprimés
-    $db->exec("DROP TABLE IF EXISTS utilisateurs");  // FK enfants supprimés
+    $db->exec("DROP TABLE IF EXISTS albums_genres"); 
+    $db->exec("DROP TABLE IF EXISTS votes");         
+    $db->exec("DROP TABLE IF EXISTS albums");        
+    $db->exec("DROP TABLE IF EXISTS genres");        
+    $db->exec("DROP TABLE IF EXISTS groupes");      
+    $db->exec("DROP TABLE IF EXISTS utilisateurs");  
 
     $db->exec("SET FOREIGN_KEY_CHECKS = 1;");
 
@@ -257,12 +257,12 @@ CREATE TABLE IF NOT EXISTS albums_genres (
 
                 if ($genre && isset($genre['id'])) {
                     $genre_id = $genre['id'];
-                }
-                $stmtAlbums_Genres->execute([
-
+                    $stmtAlbums_Genres->execute([
                     ':album_id' => $album_id,
                     ':genre_id' => $genre_id
                 ]);
+                }
+                
             }
         }
     }
