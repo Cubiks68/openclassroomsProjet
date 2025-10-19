@@ -23,7 +23,7 @@
 
                     <select name="genre" id="genre">
 
-                        <option value="">--Selectionner un genre --</option>
+                        <option value="0">--Tous les albums--</option>
                         <?php require_once(__DIR__ . '/fonction_php/select_genres.php'); ?>
 
                     </select>

@@ -1,15 +1,10 @@
 
 const albums_tries = document.getElementById("albums_tries");
 const genre_album = document.getElementById("genre");
-genre_album.addEventListener("change", async function () {
-const genreId = this.value;
 
-if (!genreId) {
-    return;
-}
-
+async function chargerAlbums (id_genre){
 try {
-    const reponse = await fetch("api/api_genres_albums.php?genre=" + genreId);
+    const reponse = await fetch("api/api_genres_albums.php?genre=" + id_genre);
     const data = await reponse.json();
 
     albums_tries.innerHTML = "";
@@ -70,7 +65,22 @@ try {
         groupDiv.appendChild(card);
         });
     }
-} catch (error) {
-    
+    } catch (error) {
+    console.error("❌ Erreur lors du chargement des albums :", error);
+    albums_tries.innerHTML = "<p>Une erreur est survenue. Veuillez réessayer plus tard.</p>";
+
 }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const genreIdInitial = genre_album.value;
+    chargerAlbums(genreIdInitial);
 });
+
+
+genre_album.addEventListener("change", async function () {
+const genreId = this.value;
+chargerAlbums(genreId);
+
+});
+

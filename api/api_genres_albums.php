@@ -1,8 +1,17 @@
 <?php
 require_once(__DIR__ . '/connectDB.php');
 
-$id_genre = $_GET['genre'] ?? null;
+$id_genre = intval($_GET['genre'] ?? null);
+$stmt = null; 
 
+if (!$id_genre || $id_genre===0){
+    $stmt = $dbadmin->prepare("SELECT a.nom AS album_nom, a.pistes, a.sortie, a.couverture, g.nom AS groupe_nom
+FROM albums a
+INNER JOIN groupes g ON a.groupe_id = g.id
+ORDER BY g.nom, a.sortie;
+");
+    $stmt->execute();
+}
 if ($id_genre) {
     $stmt = $dbadmin->prepare("SELECT a.nom AS album_nom, a.pistes, a.sortie, a.couverture, g.nom AS groupe_nom
 FROM albums a
