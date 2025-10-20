@@ -32,8 +32,9 @@
         </section>
 
         <section>
-            <div class="container" id="albums_tries">
-            </div>
+            <div class="container" id="albums_tries"></div>
+            <div id="pagination"></div>
+
         </section>
     </main>
 
