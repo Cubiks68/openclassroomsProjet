@@ -5,6 +5,7 @@ DEPLOY_SITE="/opt/lampp/htdocs/Fil_Rouge_Cyril"
 XAMPP_PATH="/opt/lampp"
 SSH_KEY_PATH="${HOME}/.ssh/id_rsa"
 BRANCH="PRO401-9"
+INIT_SCRIPT="$DEPLOY_SITE/admin_site/init_db.php"
 
 #copier clé SSH sur le serveur 
 #vérifier quelle a bien été copiée
@@ -57,7 +58,22 @@ if [ ! -d "$DEPLOY_SITE" ]; then
         fi
 fi 
 
-    
+
+
+if [ -f "$INIT_SCRIPT" ]; then
+    echo "Exécution du script PHP pour créer la base de données..."
+    php "$INIT_SCRIPT"
+
+    if [ "$?" -eq 0 ]; then
+        echo "✅ Base de données créée et remplie avec succès."
+    else
+        echo "❌ Erreur lors de l'exécution du script PHP."
+        exit 1
+    fi
+else
+    echo "⚠️ Le script PHP $INIT_SCRIPT est introuvable."
+fi
+
 
 
 #permet d'ouvrir le projet dans le navigateur par defaut en arrière plan
