@@ -7,7 +7,7 @@
 
   <title>Mon Blog</title>
   <link rel="stylesheet" href="css/popup.css"  />
-  <link rel="stylesheet" href="css/vote.css" />
+  <link rel="stylesheet" href="css/collection.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <!-- prépare le navigateur à établir une connexion avec les URL qui fournissent la police-->

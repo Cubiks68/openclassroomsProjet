@@ -1,57 +1,68 @@
-:root {
-  --main-color : hsl(238, 30%, 17%);
-  --back-color : antiquewhite;
-  --text-color : rgb(156, 156, 177);
-  --card-color : rgb(81, 137, 163);
+.section_vote {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
 }
+.grid_album{
+    background-color: antiquewhite;
+    display : grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: space-between;
+    max-width: 40vw;
+    max-height: 100vh;
+    overflow:auto;
+    margin: 10vh;
+    border-radius: 20px;
 
-.fiche_groupe {
-display: grid;
-grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 20px;
-  padding: 20px;
 }
+.img_groupe {
+    display: block;
+    padding: 20px 30px ;
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
 
-
-.groupe_card{
-
-  border: 1px solid black;
-  border-radius: 20px;
-  background-color: rgb(211, 201, 219);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 20px;
-  color: black;
-} 
-
-.conteneur {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
 }
+.vote_user {
+    background-color:  antiquewhite;
+    max-width: 180;
+    height: 100vh;
+    position:sticky ;
+    top: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 10vh;
+    border-radius: 20px;
 
-.boutonDiscographie{
-background-color: rgb(75, 104, 230);
-padding: 10px;
+    
+
+}
+.vote_user h2 {
+border: solid 1px black;
 border-radius: 20px;
-margin-top: 10px;
-}
-.section_reinit{
-  display: flex;
-  justify-content: right;
+color: black;
+
+font-size: 1em; 
+margin: 20px;
+padding: 20px;
+
 }
 
+.dropZone{
+    background: darkgray;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: dotted black;
+    margin: auto;
 
-.btn_actualisation{
-  width: 3%;
-  cursor: pointer;
-  display: flex;
-  margin-top: 20px;
-  margin-right: 40px;
-  
-  
+
 }
-.btn_actualisation:hover{
-  transform: scale(1.1); 
+.shadow{
+    box-shadow: 5px 5px 5px 5px rgb(238, 128, 241);
+    transition: .3s;
 }

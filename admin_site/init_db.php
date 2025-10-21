@@ -58,6 +58,7 @@ function Validate_groupe($groupe)
     if (!isset($groupe['id']) || !is_int($groupe['id'])) return false;
     if (!isset($groupe['chanteur']) || !is_string($groupe['chanteur'])) return false;
     if (!isset($groupe['origin']) || !is_string($groupe['origin'])) return false;
+    // if (!isset($groupe['image']) || !is_string($groupe['image'])) return false;
     return true;
 }
 
@@ -109,7 +110,7 @@ try {
 
     // création des tables
     $db->exec("
-    CREATE TABLE IF NOT EXISTS utilisateurs (
+CREATE TABLE IF NOT EXISTS utilisateurs (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     password VARCHAR(255) NOT NULL,
@@ -121,9 +122,11 @@ CREATE TABLE IF NOT EXISTS groupes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     chanteur VARCHAR(100),
-    origin VARCHAR(100)
+    origin VARCHAR(100),
+    image VARCHAR(255) NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ");
+
 
     $db->exec("
 CREATE TABLE IF NOT EXISTS albums (
@@ -141,8 +144,8 @@ CREATE TABLE IF NOT EXISTS albums (
     $db->exec("
 CREATE TABLE IF NOT EXISTS genres (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR (100) NOT NULL
-    )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    nom VARCHAR(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ");
 
     $db->exec("
@@ -156,48 +159,36 @@ CREATE TABLE IF NOT EXISTS albums_genres (
 ");
 
     $db->exec("
-    CREATE TABLE IF NOT EXISTS votes(
+CREATE TABLE IF NOT EXISTS votes(
     groupe_id INT NOT NULL,
     utilisateur_id INT NOT NULL,
     PRIMARY KEY (groupe_id, utilisateur_id),
     FOREIGN KEY (groupe_id) REFERENCES groupes(id) ON DELETE CASCADE,
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id) ON DELETE CASCADE
 
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ");
 
     echo "✅ Tables créées avec succès <br>";
 
-    // Désactiver temporairement les vérifications de clé étrangère
-    //$db->exec("SET FOREIGN_KEY_CHECKS = 0;");
-
-    // Vider toutes les tables dans le bon ordre
-    //$db->exec("TRUNCATE TABLE albums_genres");
-    //$db->exec("TRUNCATE TABLE albums");
-    //$db->exec("TRUNCATE TABLE groupes");
-    //$db->exec("TRUNCATE TABLE genres");
-    // $db->exec("TRUNCATE TABLE votes");
-    // $db->exec("TRUNCATE TABLE utilisateurs");
-
-    // Réactiver les vérifications
-
-    //$db->exec("SET FOREIGN_KEY_CHECKS = 1;");
-
-    //echo "🧹 Toutes les tables ont été vidées avec succès<br>";
-
-    
-
-
-    $sqlGroupe = "INSERT INTO groupes (id,  nom, chanteur, origin) VALUES (:id, :nom, :chanteur, :origin )";
+    $sqlGroupe = "INSERT INTO groupes (id,  nom, chanteur, origin, image) VALUES (:id, :nom, :chanteur, :origin, :image )";
     $stmtGroupe = $db->prepare($sqlGroupe);
-
-    foreach ($groupes as $groupe) {
+    
+    foreach ($groupes as $groupe) { 
+        
         if (Validate_groupe($groupe)) {
-            $stmtGroupe->execute([
+            
+                $nom_groupe = $groupe['nom'];
+                $imagePath = file_exists("../images/$nom_groupe.png")
+                ? "images/$nom_groupe.png"
+                : null;
+                echo "lien de l'image",$imagePath;
+                $stmtGroupe->execute([
                 ':id' => $groupe['id'],
                 ':nom' => $groupe['nom'],
                 ':chanteur' => $groupe['chanteur'],
-                ':origin' => $groupe['origin']
+                ':origin' => $groupe['origin'],
+                ':image' => $imagePath
             ]);
         }
     }

@@ -1,11 +1,11 @@
-#!/bin/bash
+#!/usr/bin/bash
 
 GIT_REPO="ssh://git@git.uha4point0.fr:22222/UHA40/fil-rouge-2024/4.0.1/cyril.baque.git"
 DEPLOY_SITE="/opt/lampp/htdocs/Fil_Rouge_Cyril"
 XAMPP_PATH="/opt/lampp"
 SSH_KEY_PATH="${HOME}/.ssh/id_rsa"
 BRANCH="PRO401-9"
-INIT_SCRIPT="$DEPLOY_SITE/admin_site/init_db.php"
+
 
 #copier clé SSH sur le serveur 
 #vérifier quelle a bien été copiée
@@ -60,24 +60,11 @@ fi
 
 
 
-if [ -f "$INIT_SCRIPT" ]; then
-    echo "Exécution du script PHP pour créer la base de données..."
-    php "$INIT_SCRIPT"
-
-    if [ "$?" -eq 0 ]; then
-        echo "✅ Base de données créée et remplie avec succès."
-    else
-        echo "❌ Erreur lors de l'exécution du script PHP."
-        exit 1
-    fi
-else
-    echo "⚠️ Le script PHP $INIT_SCRIPT est introuvable."
-fi
-
 
 
 #permet d'ouvrir le projet dans le navigateur par defaut en arrière plan
-xdg-open "http://localhost/Fil_Rouge_Cyril" >/dev/null 2>&1 &
+xdg-open "http://localhost/Fil_Rouge_Cyril/admin_site/init_db.php" >/dev/null 2>&1 &
+xdg-open "http://localhost/Fil_Rouge_Cyril/accueil.php" >/dev/null 2>&1 &
 
 
 
