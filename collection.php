@@ -15,7 +15,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Manrope&family=Montserrat&display=swap"
     rel="stylesheet" />
-  <script src="functionsAlbums.js" defer></script>
+  <script src="javascript/functionsAlbums.js" defer></script>
 </head>
 
 <body>

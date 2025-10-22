@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Discographie</title>
-    <script src="affichage_album_par_genre.js" defer></script>
+    <script src="javascript/affichage_album_par_genre.js" defer></script>
 </head>
 
 <body>

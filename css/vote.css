@@ -59,6 +59,10 @@ padding: 20px;
     border-radius: 50%;
     border: dotted black;
     margin: auto;
+    display: flex;
+    align-items: center;  
+    justify-content: center; 
+    overflow: hidden; 
 
 
 }

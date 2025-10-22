@@ -31,9 +31,8 @@
             </div>
             <div class= "vote_user">
                 <h2> Glisse l'image du groupe pour lequel tu veux voter </h2>
-                <div class = "dropZone" id="dropZone">
-
-                </div>
+                <div class = "dropZone" id="dropZone"></div>
+            
 
             </div>
             
@@ -44,7 +43,7 @@
 
     </main>
     <?php require_once(__DIR__ . '/fonction_php/footer.php'); ?>
-    <script src="drag_and_drop.js"></script> 
+    <script src="javascript/drag_and_drop.js"></script> 
 </body>
 
 </html>
