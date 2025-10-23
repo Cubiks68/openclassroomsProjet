@@ -112,9 +112,9 @@ try {
     $db->exec("
 CREATE TABLE IF NOT EXISTS utilisateurs (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(100) NOT NULL,
-    password VARCHAR(255) NOT NULL,
-    email VARCHAR(150) UNIQUE 
+    pseudo VARCHAR(100) NOT NULL,
+    password VARCHAR(255) NULL,
+    email VARCHAR(150) NULL 
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ");
     $db->exec("
@@ -193,6 +193,10 @@ CREATE TABLE IF NOT EXISTS votes(
         }
     }
     echo "✅Table groupes remplie avec succès <br>";
+
+    // ✅ Préparation de la requête
+
+    echo "✅Table users remplie avec succès <br>";
 
     $sqlAlbum = "INSERT INTO albums (id, groupe_id, nom, pistes, sortie, couverture) VALUES (:id, :groupe_id, :nom, :pistes, :sortie, :couverture)";
     $stmtAlbum = $db->prepare($sqlAlbum);

@@ -1,3 +1,8 @@
+<?php
+require_once(__DIR__ . '/fonction_php/verif_session.php');
+?>
+
+
 <!DOCTYPE html>
 
 <html lang="fr">

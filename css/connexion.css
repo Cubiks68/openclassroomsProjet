@@ -1,0 +1,55 @@
+main{
+    margin: 0;
+    padding: 0;
+    color: black;
+    display: flex;
+    justify-content: center;
+}
+
+
+.formulaire{
+display: flex;
+flex-direction: column;
+width: 30vw;
+height: 50vh;
+border-radius: 20px;
+background-color: antiquewhite;
+margin: auto;
+padding: 30px 30px;
+}
+.formulaire p{
+font-size: 0.8em;
+position: relative;
+margin-top: 50px ;
+
+bottom: 20px;
+
+}
+
+.formulaire p a{
+    color: red;
+}
+.titre{
+    font-size: 2em;
+    font-style: bold;
+    margin-bottom: 50px;
+}
+
+.champs{
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 20px;
+}
+.champs input{
+    border-radius: 10px;
+    padding: 5px;
+
+}
+
+.submit{
+    margin: auto;
+    position: relative;
+    left: 46%;
+}
+
+
