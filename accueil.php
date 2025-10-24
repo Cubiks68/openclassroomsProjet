@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 
 <html lang="fr">
@@ -17,7 +21,7 @@
 </head>
 
 <body>
-  
+
   <?php require_once(__DIR__ . '/fonction_php/header.php'); ?>
 
   <main>
@@ -36,8 +40,8 @@
           <p>&#x1F948;</p>
           <a href="vote.php">
             <img
-              src="images/Sod.png"
-              alt="Photo de system of a down"
+              src="images/The Beatles.png"
+              alt="Photo de The Beatles"
               title="Découvre ma discographie" /></a>
         </div>
         <div class="top1">
@@ -49,8 +53,8 @@
           </div>
           <div>
             <a href="vote.php"><img
-                src="images/Mika.png"
-                alt="Photo de Mika"
+                src="images/System Of A Down.png"
+                alt="Photo de System Of A Down"
                 title="Découvre ma discographie"
                 class="winner" /></a>
           </div>
@@ -58,8 +62,8 @@
         <div class="top3">
           <p>&#x1F949;</p>
           <a href="vote.php"><img
-              src="images/muse.png"
-              alt="Photo de msue"
+              src="images/Muse.png"
+              alt="Photo de muse"
               title="Découvre ma discographie" /></a>
         </div>
       </div>
@@ -73,12 +77,12 @@
     </section>
     <section class="section">
       <div>
-        <a  class="cta" href="vote.php" >Vote pour ton groupe préféré</a>
+        <a class="cta" href="vote.php">Vote pour ton groupe préféré</a>
       </div>
     </section>
     <section class="section">
       <div>
-        <a  class="cta" href="discographie.php" >Voir la discographie</a>
+        <a class="cta" href="discographie.php">Voir la discographie</a>
       </div>
     </section>
 

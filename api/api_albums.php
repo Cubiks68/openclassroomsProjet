@@ -1,8 +1,6 @@
 <?php
 require_once(__DIR__ . '/connectDB.php');
 
-// $stmt = $dbadmin->query("SELECT * FROM albums");
-// $albums = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $id_groupe = $_GET['id_groupe'] ?? null;
 
 if ($id_groupe) {

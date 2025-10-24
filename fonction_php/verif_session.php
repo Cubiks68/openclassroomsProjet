@@ -1,11 +1,10 @@
 <?php
-
-if(session_status() === PHP_SESSION_NONE){
+if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-if (empty($_SESSION["user"])){
-    header("Location: accueil.php");
+if (empty($_SESSION["user"])) {
+    header("Location: connexion.php");
     exit;
 }
 ?>

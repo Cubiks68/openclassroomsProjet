@@ -56,11 +56,11 @@ if (!empty($_POST)) {
             <form action="" method="post">
                 <div class="champs">
                     <label for="pseudo">Pseudo</label>
-                    <input type="text" name="pseudo" id="pseudo">
+                    <input type="text" name="pseudo" id="pseudo" placeholder="Pseudo">
                 </div>
                 <div class="champs">
                     <label for="password">Password</label>
-                    <input type="password" name="password" id="password">
+                    <input type="password" name="password" id="password" placeholder="Password">
                 </div>
 
                 <button type="submit" class="submit">Se connecter</button>

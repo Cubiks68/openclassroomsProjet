@@ -9,7 +9,7 @@ $stmt = null;
 
 if (!$id_genre || $id_genre===0){
 
-
+ // Requête pour récupérer tous les albums sans filtrage par genre
 
     $stmt = $dbadmin->prepare("
     SELECT a.nom AS album_nom, a.pistes, a.sortie, a.couverture, g.nom AS groupe_nom
@@ -39,7 +39,7 @@ $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 }
 $albums = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
+// calcul des résultats pour pagination
 if ($id_genre === 0) {
     $total = (int) $dbadmin->query("SELECT COUNT(*) FROM albums")->fetchColumn();
 } else {
