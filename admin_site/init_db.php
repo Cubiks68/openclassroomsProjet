@@ -160,9 +160,9 @@ CREATE TABLE IF NOT EXISTS albums_genres (
 
     $db->exec("
 CREATE TABLE IF NOT EXISTS votes(
-    groupe_id INT NOT NULL,
-    utilisateur_id INT NOT NULL,
-    PRIMARY KEY (groupe_id, utilisateur_id),
+    id_vote INT AUTO_INCREMENT PRIMARY KEY,
+    groupe_id INT NOT NULL ,
+    utilisateur_id INT NOT NULL UNIQUE,
     FOREIGN KEY (groupe_id) REFERENCES groupes(id) ON DELETE CASCADE,
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id) ON DELETE CASCADE
 

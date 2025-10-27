@@ -18,6 +18,7 @@ session_start();
   <link
     href="https://fonts.googleapis.com/css2?family=Manrope&family=Montserrat&display=swap"
     rel="stylesheet" />
+  <script src="javascript/affiche_winner.js"></script>
 </head>
 
 <body>
@@ -35,37 +36,8 @@ session_start();
     </section>
 
     <section class="section">
-      <div class="classement">
-        <div class="top2">
-          <p>&#x1F948;</p>
-          <a href="vote.php">
-            <img
-              src="images/The Beatles.png"
-              alt="Photo de The Beatles"
-              title="Découvre ma discographie" /></a>
-        </div>
-        <div class="top1">
-          <div>
-            <img
-              src="images/couronne.png"
-              alt="image de couronne"
-              class="couronne" />
-          </div>
-          <div>
-            <a href="vote.php"><img
-                src="images/System Of A Down.png"
-                alt="Photo de System Of A Down"
-                title="Découvre ma discographie"
-                class="winner" /></a>
-          </div>
-        </div>
-        <div class="top3">
-          <p>&#x1F949;</p>
-          <a href="vote.php"><img
-              src="images/Muse.png"
-              alt="Photo de muse"
-              title="Découvre ma discographie" /></a>
-        </div>
+      <div id="winner" class="winner">
+
       </div>
 
     </section>

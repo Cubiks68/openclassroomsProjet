@@ -12,13 +12,38 @@ dropZone.addEventListener('dragleave', (e) => {
     dropZone.classList.remove('shadow');
 });
 
-dropZone.addEventListener('drop', (e) => {
+dropZone.addEventListener('drop', async(e) => {
     e.preventDefault();
     e.stopPropagation();
     dropZone.classList.remove('shadow');
 
     const idGroupe = e.dataTransfer.getData('idGroupe');
     console.log("ID du groupe déposé :", idGroupe);
+        if(idGroupe){
+            try {
+                const response = await fetch('api/api_votes.php',{
+                    method: 'POST',
+                    headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded', 
+                    },
+                    body: new URLSearchParams({
+                    id_groupe: idGroupe
+                    })
+                });
+            if (!response.ok) {
+                throw new Error('Erreur lors du vote');
+            }
+            
+            const result = await response.text();
+            console.log('Réponse API vote :', result);
+            } catch (error) {
+            console.error('Erreur fetch API vote :', error);
+            }
+        }
+
+    
+        
+    
 
     
     const img = document.getElementById(idGroupe);
