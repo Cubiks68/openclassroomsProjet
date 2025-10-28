@@ -33,7 +33,8 @@ if (!empty($_POST)) {
         // on stocks dans $_SESSION les infos du user
         $_SESSION["user"] = [
             "id" => $id,
-            "pseudo" => $pseudo
+            "pseudo" => $pseudo,
+            "admin" => 0
         ];
 
         // On redirige vers page d'accueil

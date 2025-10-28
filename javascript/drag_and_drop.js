@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log(data);
             createDeleteVoteButton();
               dropZone.innerHTML = ''; // clear zone
+            disableAllDraggableImages();
             if(data.image){
                 const img = document.createElement('img');
                 img.src = data.image; 
@@ -54,6 +55,7 @@ function createDeleteVoteButton() {
                 alert("[Vote supprimé.]") ;
                 btn.remove();
                 dropZone.innerHTML = '';
+                enableAllDraggableImages();
             } else {
                 alert("[Erreur de suppression : ]" + result.message);
             }
@@ -86,7 +88,16 @@ dropZone.addEventListener('drop', async(e) => {
                 });
                 const data = await response.json(); // recup l'obj json
                     if (response.ok && data.success) {
+                        const img = document.getElementById(idGroupe);
+                            if (img) {
+                                const clone = img.cloneNode(true);
+                                clone.draggable = false; // empêche de redragger l’image
+                                dropZone.innerHTML = ''; // vide la zone
+                                dropZone.appendChild(clone); // ajoute la copie
+                            }
                         alert("succes : "+ data.message);
+                            disableAllDraggableImages();
+                        
                         console.log (data.message);
                     }else {
                         alert ("erreur : "+ data.message);
@@ -99,13 +110,7 @@ dropZone.addEventListener('drop', async(e) => {
             }
         }
 
-    const img = document.getElementById(idGroupe);
-    if (img) {
-        const clone = img.cloneNode(true);
-        clone.draggable = false; // empêche de redragger l’image
-        dropZone.innerHTML = ''; // vide la zone
-        dropZone.appendChild(clone); // ajoute la copie
-    }
+    
 });
 
 document.querySelectorAll('.img_groupe').forEach(img => {
@@ -113,4 +118,19 @@ document.querySelectorAll('.img_groupe').forEach(img => {
         e.dataTransfer.setData('idGroupe', e.target.id);
     });
 });
+
+function disableAllDraggableImages() {
+    document.querySelectorAll('.img_groupe').forEach(img => {
+        img.draggable = false;      // désactive le drag natif
+        img.classList.add('disabled'); // optionnel : pour un style visuel (curseur grisé, etc.)
+    });
+}
+
+function enableAllDraggableImages() {
+    document.querySelectorAll('.img_groupe').forEach(img => {
+        img.draggable = true;          // réactive le drag
+        img.classList.remove('disabled'); // enlève le style grisé
+    });
+}
+
 

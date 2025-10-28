@@ -24,7 +24,8 @@ if (!empty($_POST)) {
         // on stocks dans $_SESSION les infos du user
         $_SESSION["user"] = [
             "id" => $user["id"],
-            "pseudo" => $user["pseudo"]
+            "pseudo" => $user["pseudo"],
+            "admin" => (int)$user["admin"]
         ];
 
         // On redirige vers page d'accueil

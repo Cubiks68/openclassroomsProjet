@@ -1,3 +1,8 @@
+<?php
+session_start();
+?>
+
+
 <!DOCTYPE html>
 
 <html lang="fr">
@@ -25,11 +30,12 @@
   <main>
     <section class="section">
       <h1>Liste des groupes</h1>
+
+    <?php if (isset($_SESSION['user']) && $_SESSION['user']['admin'] === 1): ?> 
     <section class="section_reinit">
         <img src="./images/icons8.png" title="Réinitialisation de la base de donnée" alt="Réinitialisation de la base de donnée" class= "btn_actualisation" id= "Actualisation_album">
     </section>
-
-    </section>
+      <?php endif; ?>
 
     <div class="fiche_groupe">
       <?php require_once(__DIR__ . '/fonction_php/affiche_groupes.php'); ?>

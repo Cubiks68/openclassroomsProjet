@@ -1,4 +1,13 @@
 <?php
+
+session_start();
+
+if (!isset($_SESSION['user']) || $_SESSION['user']['admin'] !== 1) {
+    http_response_code(403);
+    die("🚫 Accès refusé : vous devez être administrateur pour exécuter cette action.");
+}
+
+
 // Definition des constantes d'environnement 
 define("DBHOST", "localhost");
 define("DBROOT", "root");
@@ -112,9 +121,10 @@ try {
     $db->exec("
 CREATE TABLE IF NOT EXISTS utilisateurs (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    pseudo VARCHAR(100) NOT NULL,
+    pseudo VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NULL,
-    email VARCHAR(150) NULL 
+    email VARCHAR(150) NULL UNIQUE, 
+    admin TINYINT(1) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ");
     $db->exec("
@@ -171,6 +181,15 @@ CREATE TABLE IF NOT EXISTS votes(
 
     echo "✅ Tables créées avec succès <br>";
 
+     // 🟩 INSERTION DU SUPER ADMIN
+    $superAdminPass = password_hash("superadmin123", PASSWORD_DEFAULT);
+    $sqlSuperAdmin = "INSERT INTO utilisateurs (pseudo, password, email, admin)
+                      VALUES ('SuperAdmin', :pass, 'admin@example.com', 1)
+                      ON DUPLICATE KEY UPDATE admin = 1;";
+    $stmtAdmin = $db->prepare($sqlSuperAdmin);
+    $stmtAdmin->execute([':pass' => $superAdminPass]);
+    echo "✅ Super utilisateur 'SuperAdmin' ajouté avec succès.<br>";
+
     $sqlGroupe = "INSERT INTO groupes (id,  nom, chanteur, origin, image) VALUES (:id, :nom, :chanteur, :origin, :image )";
     $stmtGroupe = $db->prepare($sqlGroupe);
     
@@ -179,10 +198,10 @@ CREATE TABLE IF NOT EXISTS votes(
         if (Validate_groupe($groupe)) {
             
                 $nom_groupe = $groupe['nom'];
-                $imagePath = file_exists("../images/$nom_groupe.png")
+                $imagePath = file_exists(__DIR__ . "/../images/$nom_groupe.png")
                 ? "images/$nom_groupe.png"
                 : null;
-                echo "lien de l'image",$imagePath;
+
                 $stmtGroupe->execute([
                 ':id' => $groupe['id'],
                 ':nom' => $groupe['nom'],
