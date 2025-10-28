@@ -36,6 +36,7 @@ require_once(__DIR__ . '/fonction_php/verif_session.php');
             </div>
             <div class= "vote_user">
                 <h2> Glisse l'image du groupe pour lequel tu veux voter </h2>
+                <div class = "btnDelete"></div>
                 <div class = "dropZone" id="dropZone"></div>
             
 

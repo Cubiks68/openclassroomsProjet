@@ -6,10 +6,11 @@ async function affiche_winner (){
     const container = document.getElementById('winner');
     container.innerHTML= "";
 
-    if(!winner.found){
+    if(!winner.found){ // creation d'un DOM avec div pour PAS ENCORE DE VOTE avec en dessous une photo du trone de fer vide
         container.textContent = "Pas encore de votes."
         return;
     }
+    // creation d'une div avec la photo de la couronne puis en dessous l'aimge du groupe gagnant et dessous un texte avec THE WINNER IS winner.nom 
 
     const img = document.createElement('img');
     img.src = winner.groupe_image;
