@@ -11,6 +11,7 @@ html, body {
 body {
   font-family: "Manrope", sans-serif;
   font-size: 1em;
+  
   background: var(--main-color);
   color: cornsilk;
   display: flex;
