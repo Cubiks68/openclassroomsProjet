@@ -28,36 +28,31 @@ session_start();
   <main>
     <section class="section">
       <h1>"Bienvenue"</h1>
-      <div class="presentation">
-        <p>
-          Sur cette page je vous présente le Top 3 de vos artistes préférés
-        </p>
-      </div>
     </section>
-
-    <section class="section">
+  <section class = "conteneur">
+    <section class= "blocGauche">
+      <section class="section">
+        <div>
+          <a href="collection.php" class="cta">Voir les groupes</a>
+        </div>
+      </section>
+      <section class="section">
+        <div>
+          <a class="cta" href="vote.php">Vote pour ton groupe préféré</a>
+        </div>
+      </section>
+      <section class="section">
+        <div>
+          <a class="cta" href="discographie.php">Voir la discographie</a>
+        </div>
+      </section>
+    </section>
+    <aside class="section_winner">
+      <div><img src = "images/couronne.png" alt = "image de couronne"></div>
       <div id="winner" class="winner">
-
       </div>
-
-    </section>
-
-    <section class="section">
-      <div>
-        <a href="collection.php" class="cta">Voir les groupes</a>
-      </div>
-    </section>
-    <section class="section">
-      <div>
-        <a class="cta" href="vote.php">Vote pour ton groupe préféré</a>
-      </div>
-    </section>
-    <section class="section">
-      <div>
-        <a class="cta" href="discographie.php">Voir la discographie</a>
-      </div>
-    </section>
-
+    </aside>
+  </section>
   </main>
 
   <?php require_once(__DIR__ . '/fonction_php/footer.php'); ?>

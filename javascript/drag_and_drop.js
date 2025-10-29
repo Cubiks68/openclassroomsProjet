@@ -96,7 +96,17 @@ dropZone.addEventListener('drop', async(e) => {
                                 dropZone.appendChild(clone); // ajoute la copie
                             }
                         alert("succes : "+ data.message);
+
+                        const animImg = document.createElement('img');
+                            animImg.src = 'images/pierre.png'; // ton image d’animation
+                            animImg.classList.add('animate-image');
+                            document.body.appendChild(animImg);
+
+                            // Retire l’image après 3 secondes
+                            setTimeout(() => animImg.remove(), 3000);
+
                             disableAllDraggableImages();
+        
                         
                         console.log (data.message);
                     }else {

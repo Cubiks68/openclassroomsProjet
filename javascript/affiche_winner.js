@@ -7,7 +7,16 @@ async function affiche_winner (){
     container.innerHTML= "";
 
     if(!winner.found){ // creation d'un DOM avec div pour PAS ENCORE DE VOTE avec en dessous une photo du trone de fer vide
-        container.textContent = "Pas encore de votes."
+        const imgtrone = document.createElement('img');
+        imgtrone.onerror = () => { imgtrone.alt = "Image manquante"; };
+        imgtrone.src = "images/trone.png";
+        imgtrone.alt = "image de trone vide"; 
+        imgtrone.classList.remove("img");
+        imgtrone.classList.add("imgtrone");
+        
+        container.appendChild(imgtrone);
+        
+        //container.textContent = "Pas encore de votes."
         return;
     }
     // creation d'une div avec la photo de la couronne puis en dessous l'aimge du groupe gagnant et dessous un texte avec THE WINNER IS winner.nom 

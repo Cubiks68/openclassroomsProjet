@@ -1,79 +1,67 @@
-:root {
-  --main-color: hsl(238, 30%, 17%);
-  --back-color: rgba(250, 235, 215);
-  --text-color: black;
-}
-
-
 
 .presentation {
   text-align: center;
 }
 
-.cta {
-  background: linear-gradient( 60deg,rgba(189, 174, 153, 0.5), rgba(250, 235, 215,0.5));
-  color: var(--text-color);
-  border-radius: 20px;
-  font-size: 2em;
-  padding: 20px 30px;
+.blocGauche{
+  width: 20vw; /* largeur colonne gauche */
   display: flex;
-  margin-left: 300px;
-  margin-right: 300px;
-  text-align: center;
-  
-
-}
-.classement {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  height: 600px;
-  background-color: var(--back-color);
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  padding: 50px;
-  border-radius: 20px;
-  color: var(--text-color);
+
 }
-  
-.top1 {
-  display: block;
+.cta {
+ background: linear-gradient(60deg, rgba(189, 174, 153, 0.5), rgba(250, 235, 215, 0.5));
+  color: rgb(243, 164, 18);
+  border: solid 2px rgb(243, 164, 18);
+  border-radius: 8px;
+  font-size: 1.2em;         /* texte plus petit */
+  padding: 10px 15px;       /* réduit la taille visuelle */
+  display: inline-block;
+  white-space: nowrap;      /* empêche le retour à la ligne */
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+}
+.conteneur {
+  display: flex;
+  justify-content: space-between; /* espace entre les deux blocs */
+  align-items: flex-start;        /* aligne les blocs en haut */
+  width: 100%;
   position: relative;
-  bottom: 18%;
-
+  padding: 0 5vw; /* petit décalage gauche/droite */
 }
 
-.couronne {
-  display: block;
-  margin: auto;
-  width: 30%;
-  height: 30%;
-}
+
 .winner {
   display: block;
   margin: auto;
 }
 
-.top2 {
-  text-align: center;
-  position: relative;
-  left: 120px;
-}
-.top3 {
-  text-align: center;
-  position: relative;
-  right: 120px;
-}
-
-.conteneur {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  
-}
 img {
   width: 300px;
   height: 300px;
   object-fit: cover;
   border-radius: 50%;
+}
+
+.section_winner{
+  position: relative;
+  right: 10vw; /* léger décalage du bord droit */
+  
+  background-color: rgba(128, 128, 128, 0.6);
+  border: solid 2px rgb(243, 164, 18);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  margin-right: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+.imgtrone{
+  opacity: 0.7;
 }

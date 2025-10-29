@@ -1,8 +1,4 @@
-:root {
-  --main-color: linear-gradient(60deg,#c9b2c5cc,#afb6e5cc);
-  --back-color: rgba(250, 235, 215, 0.5);
-  --text-color: black;
-}
+
 html, body {
   height: 100%;       /* prend toute la hauteur */
   margin: 0;          /* supprime les marges par défaut */
@@ -11,8 +7,12 @@ html, body {
 body {
   font-family: "Manrope", sans-serif;
   font-size: 1em;
-  
-  background: var(--main-color);
+  background-image: url('../images/BackgroundSorciere.png');
+  background-size: cover;           /* adapte l’image à l’élément */
+  background-position: center;      /* centre l’image */
+  background-repeat: no-repeat;     /* évite la répétition */
+  z-index: -10;
+  background-attachment: fixed;
   color: cornsilk;
   display: flex;
   flex-direction: column;   /* aligne en colonne */
@@ -34,8 +34,8 @@ main {
 
 
 h1 {
-  background-color: var(--back-color);
-  color: var(--text-color);
+  background-color: rgb(128, 128, 128, 0.6);
+  color: rgb(243, 164, 18);
   font-size: 3em;
   text-align: center;
   border-radius: 20px;
@@ -44,13 +44,11 @@ h1 {
 p {
   font-size: 2em;
 }
-.menu,
-menu collection,
-menu panier {
-  color: var(--text-color);
+.menu {
+  color: white;
   display: flex;
   list-style: none;
-  background-color: var(--back-color);
+  background-color: rgb(128, 128, 128, 0.6);
   justify-content: space-between;
   align-items: center;
   padding: 20px 50px;
@@ -66,7 +64,6 @@ a:hover {
 
 .box {
   color: var(--text-color);
-  background-color: var(--back-color);
   justify-content: center;
   border-radius: 20px;
   width: 400px;
@@ -76,10 +73,10 @@ a:hover {
 }
 
 .footer {
-  color: var(--text-color);
+  background-color: rgb(128, 128, 128, 0.6);
   display: flex;
   list-style: none;
-  background-color: var(--back-color);
+  
   justify-content: space-between;
   align-items: center;
   padding: 20px 50px;

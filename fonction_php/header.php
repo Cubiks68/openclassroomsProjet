@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 ?>
 <header>
     <nav>
-        <ul class="menu collection">
+        <ul class="menu">
             <li><a href="accueil.php">Retour à l'accueil</a></li>
 
             <?php if (!empty($_SESSION["user"])): ?>
