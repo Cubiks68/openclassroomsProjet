@@ -29,13 +29,13 @@ require_once(__DIR__ . '/fonction_php/verif_session.php');
 
     <main>
 
-        <h1> Vote </h1>
+        <h1> VOTE </h1>
         <section class="section_vote">
             <div class="grid_album">
                 <?php require_once(__DIR__.'/fonction_php/affiche_groupes_votes.php'); ?>
             </div>
             <div class= "vote_user">
-                <h2> Glisse l'image du groupe pour lequel tu veux voter </h2>
+                <h2> Glisse l'image du groupe ici </h2>
                 <div class = "btnDelete"></div>
                 <div class = "dropZone" id="dropZone"></div>
             

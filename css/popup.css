@@ -23,7 +23,7 @@
 .content_popup{
     
     padding: 40px;
-    background-color: rgb(158, 167, 206);
+    background-color: rgba(128, 128, 128, 0.6);
     border-radius: 20px;
     position: relative;
     display: grid;
@@ -38,7 +38,7 @@
 
 .content_popup button{
     border: 0px;
-    background-color:  rgb(158, 167, 206);
+    background-color:  rgba(128, 128, 128, 0.6);
     color: rgb(0, 0, 0);
     font-size: 2rem ;
     width: 40px;

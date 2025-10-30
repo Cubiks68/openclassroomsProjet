@@ -13,8 +13,8 @@
 }
 .cta {
   background: linear-gradient(60deg, rgba(189, 174, 153, 0.5), rgba(250, 235, 215, 0.5));
-  color: rgb(243, 164, 18);
-  border: solid 2px rgb(243, 164, 18);
+  color: rgb(245, 135, 11);
+  border: solid 2px rgb(245, 135, 11);
   border-radius: 8px;
   font-size: 1.2em;         /* texte plus petit */
   padding: 10px 15px;       /* réduit la taille visuelle */
@@ -52,7 +52,7 @@ img {
   right: 10vw; /* léger décalage du bord droit */
   
   background-color: rgba(128, 128, 128, 0.6);
-  border: solid 2px rgb(243, 164, 18);
+  border: solid 2px rgb(245, 135, 11);
   border-radius: 10px;
   display: flex;
   flex-direction: column;

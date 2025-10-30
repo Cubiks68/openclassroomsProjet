@@ -10,11 +10,11 @@ session_start();
   <meta charset="utf-8" />
 
   <title>Mon Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/accueil.css" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <!-- prépare le navigateur à établir une connexion avec les URL qui fournissent la police-->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Manrope&family=Montserrat&display=swap"
     rel="stylesheet" />
@@ -27,7 +27,7 @@ session_start();
 
   <main>
     <section class="section">
-      <h1>"Bienvenue"</h1>
+      <h1>Bienvenue</h1>
     </section>
   <section class = "conteneur">
     <section class= "blocGauche">
