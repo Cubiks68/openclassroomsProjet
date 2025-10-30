@@ -66,7 +66,7 @@ if (!empty($_POST)) {
 
         <div class="formulaire">
             <div>
-                <h1 class="titre">Inscription</h1>
+                <h1 class="titre">INSCRIPTION</h1>
             </div>
 
             <form action="" method="post">
