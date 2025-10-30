@@ -4,7 +4,7 @@ GIT_REPO="ssh://git@git.uha4point0.fr:22222/UHA40/fil-rouge-2024/4.0.1/cyril.baq
 DEPLOY_SITE="/opt/lampp/htdocs/Fil_Rouge_Cyril"
 XAMPP_PATH="/opt/lampp"
 SSH_KEY_PATH="${HOME}/.ssh/id_rsa"
-BRANCH="PRO401-9"
+
 
 
 #copier clé SSH sur le serveur 
@@ -37,7 +37,7 @@ fi
 
 
 if [ ! -d "$DEPLOY_SITE" ]; then
-    git clone -b "$BRANCH" "$GIT_REPO" "$DEPLOY_SITE"
+    git clone --branch main "$GIT_REPO" "$DEPLOY_SITE"
         if [ "$?" -eq 0 ]; then
             echo "Le projet a bien été cloné"
             echo " Le projet est accessible a l'adresse : http://localhost/Fil_Rouge_Cyril"
@@ -48,9 +48,9 @@ if [ ! -d "$DEPLOY_SITE" ]; then
     else 
         echo "Mise à jour du projet dans $DEPLOY_SITE..."
             cd "$DEPLOY_SITE" || exit 1
-            git fetch origin "$BRANCH"
-            git checkout "$BRANCH"
-            git pull origin "$BRANCH"
+            git checkout main
+            git pull origin main
+
         if [ "$?" -eq 0 ]; then
             echo "Le projet a été mis à jour avec succés"
             echo " Le projet est accessible a l'adresse : http://localhost/Fil_Rouge_Cyril"

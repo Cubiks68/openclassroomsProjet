@@ -84,7 +84,8 @@ document.querySelector('form').addEventListener('submit', async function(e) {
         const response = await fetch('', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: `pseudo=${encodeURIComponent(pseudo)}&password=${encodeURIComponent(password)}`
+            body: `pseudo=${encodeURIComponent(pseudo)}&password=${encodeURIComponent(password)}`,
+            credentials: 'same-origin' // Ajoute cette ligne !
         });
         const text = await response.text();
         // Si le login est bon, il n'y a pas d'erreur dans la réponse
