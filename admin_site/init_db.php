@@ -2,10 +2,10 @@
 
 session_start();
 
-if (!isset($_SESSION['user']) || $_SESSION['user']['admin'] !== 1) {
-    http_response_code(403);
-    die("🚫 Accès refusé : vous devez être administrateur pour exécuter cette action.");
-}
+//if (!isset($_SESSION['user']) || $_SESSION['user']['admin'] !== 1) {
+//    http_response_code(403);
+//    die("🚫 Accès refusé : vous devez être administrateur pour exécuter cette action.");
+//}
 
 
 // Definition des constantes d'environnement 
