@@ -29,7 +29,7 @@ if (!empty($_POST)) {
         ];
 
         // On redirige vers page d'accueil
-        header("location: accueil.php");
+        //header("location: accueil.php");
         exit;
     }
 }
@@ -72,6 +72,36 @@ if (!empty($_POST)) {
 
         </div>
     </main>
+    <audio id="audio-connexion" src="son/laugh.mp3"></audio>
+<script>
+document.querySelector('form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    // Prépare les données du form
+    const pseudo = document.getElementById('pseudo').value;
+    const password = document.getElementById('password').value;
+    // POST AJAX vers le serveur
+    try {
+        const response = await fetch('', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `pseudo=${encodeURIComponent(pseudo)}&password=${encodeURIComponent(password)}`
+        });
+        const text = await response.text();
+        // Si le login est bon, il n'y a pas d'erreur dans la réponse
+        if (!text.includes('incorrect')) {
+            var audio = document.getElementById('audio-connexion');
+            audio.currentTime = 0;
+            audio.play();
+            setTimeout(() => { window.location.href = 'accueil.php'; }, 3000);
+        } else {
+            alert("Pseudo et/ou mot de passe incorrect(s)");
+        }
+    } catch (err) {
+        alert("Erreur technique.");
+    }
+});
+</script>
+
 </body>
 
 </html>
