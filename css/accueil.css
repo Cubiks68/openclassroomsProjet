@@ -12,7 +12,7 @@
 
 }
 .cta {
- background: linear-gradient(60deg, rgba(189, 174, 153, 0.5), rgba(250, 235, 215, 0.5));
+  background: linear-gradient(60deg, rgba(189, 174, 153, 0.5), rgba(250, 235, 215, 0.5));
   color: rgb(243, 164, 18);
   border: solid 2px rgb(243, 164, 18);
   border-radius: 8px;
@@ -28,7 +28,7 @@
 .conteneur {
   display: flex;
   justify-content: space-between; /* espace entre les deux blocs */
-  align-items: flex-start;        /* aligne les blocs en haut */
+  align-items:center;     
   width: 100%;
   position: relative;
   padding: 0 5vw; /* petit décalage gauche/droite */
@@ -59,7 +59,8 @@ img {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  margin-right: 20px;
+
+  margin-bottom : 20px;
   box-shadow: 0 0 20px rgba(0,0,0,0.3);
 }
 .imgtrone{

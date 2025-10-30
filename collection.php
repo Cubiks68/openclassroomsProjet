@@ -33,7 +33,7 @@ session_start();
 
     <?php if (isset($_SESSION['user']) && $_SESSION['user']['admin'] === 1): ?> 
     <section class="section_reinit">
-        <img src="./images/icons8.png" title="Réinitialisation de la base de donnée" alt="Réinitialisation de la base de donnée" class= "btn_actualisation" id= "Actualisation_album">
+        <img src="./images/citrouille.png" title="Réinitialisation de la base de donnée" alt="Réinitialisation de la base de donnée" class= "btn_actualisation" id= "Actualisation_album">
     </section>
       <?php endif; ?>
 

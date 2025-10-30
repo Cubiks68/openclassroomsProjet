@@ -5,7 +5,7 @@
 
 }
 .grid_album{
-    background-color: antiquewhite;
+    background-color: rgb(250, 235, 215, 0.8);
     display : grid;
     grid-template-columns: 1fr 1fr ;
     justify-content: space-between;
@@ -26,7 +26,7 @@
 
 }
 .vote_user {
-    background-color:  antiquewhite;
+    background-color:  rgb(250, 235, 215, 0.8);
     max-width: 180;
     height: 70vh;
     position:sticky ;
@@ -37,6 +37,7 @@
     justify-content: center;
     margin: 10vh;
     border-radius: 20px;
+    align-items: center;
 
     
 
@@ -67,7 +68,7 @@ padding: 20px;
 
 }
 .shadow{
-    box-shadow: 5px 5px 5px 5px rgb(238, 128, 241);
+    box-shadow: 5px 5px 5px 5px rgb(228, 93, 3);
     transition: .3s;
 }
 
@@ -77,30 +78,39 @@ padding: 20px;
 }
 
 @keyframes slideInOut {
-  0% {
-    transform: translateX(100vw); /* vient de la droite */
-    opacity: 0;
-  }
-  20% {
-    transform: translateX(0);
+    0% {
+        transform: translateX(100vw); /* vient de la droite */
+        opacity: 0;
+    }   
+    20% {
+    transform: translateX(-20vw);
     opacity: 1;
-  }
-  80% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(100vw); /* repart à droite */
-    opacity: 0;
-  }
+    }
+    80% {
+        transform: translateX(-20vw);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100vw); /* repart à droite */
+        opacity: 0;
+    }
 }
 
 .animate-image {
-  position: fixed;
-  top: 40%;
-  right: 0;
-  width: 200px;
-  z-index: 1000;
-  animation: slideInOut 3s ease-in-out forwards;
-  pointer-events: none; /* ne gêne pas les clics */
+    position: fixed;
+    top: 40%;
+    right: 0;
+    width: 50rem;
+    z-index: 1000;
+    animation: slideInOut 3s ease-in-out forwards;
+    pointer-events: none;
+     /* ne gêne pas les clics */
+}
+.deleteVoteButton{
+    margin: auto;
+    background-color: rgb(243, 164, 18);
+    border : solid 2px rgb(236, 129, 6);
+    border-radius: 10px ;
+    font-size: 1em;
+
 }

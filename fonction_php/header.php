@@ -14,7 +14,7 @@ if (session_status() === PHP_SESSION_NONE) {
                     — <a href="deconnexion.php">Déconnexion</a>
                 </li>
             <?php else: ?>
-                <li><a href="connexion.php">Connexion</a></li>
+                <li><a href="index.php">Connexion</a></li>
             <?php endif; ?>
         </ul>
     </nav>

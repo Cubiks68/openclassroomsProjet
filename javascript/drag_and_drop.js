@@ -21,8 +21,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-
-
 const btnDelete = document.querySelector('.btnDelete');
 
 const dropZone = document.getElementById('dropZone');
@@ -46,7 +44,7 @@ function createDeleteVoteButton() {
     const btn = document.createElement('button');
     btn.id = 'deleteVoteButton';
     btn.className = "deleteVoteButton"
-    btn.textContent = "[Supprimer mon vote]";
+    btn.textContent = "Supprimer mon vote";
     btn.onclick = async () => {
         try {
             const response = await fetch('api/api_delete_vote.php', { method: 'POST' });
@@ -95,10 +93,9 @@ dropZone.addEventListener('drop', async(e) => {
                                 dropZone.innerHTML = ''; // vide la zone
                                 dropZone.appendChild(clone); // ajoute la copie
                             }
-                        alert("succes : "+ data.message);
 
                         const animImg = document.createElement('img');
-                            animImg.src = 'images/pierre.png'; // ton image d’animation
+                            animImg.src = 'images/pierralf.png'; // ton image d’animation
                             animImg.classList.add('animate-image');
                             document.body.appendChild(animImg);
 
